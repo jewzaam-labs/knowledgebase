@@ -30,3 +30,9 @@ Tested on a Windows 11 Home laptop.
 - `-match` is case-insensitive.
 - `Set-Content -Encoding utf8` writes a BOM.
 - A function named `r` is shadowed by the `Invoke-History` alias.
+
+## Process lookups under load
+
+A PowerShell `Get-CimInstance Win32_Process` lookup (used to read a process
+start time or owner) can take longer than 15 s on a 2-core machine under test
+load. Treat a timeout as "unknown", not "process gone".

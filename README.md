@@ -50,6 +50,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [fabcheck](build/fabcheck.md) | Fabcheck tool internals: language coverage, dist-name resolution modes, gaps |
 | [GitLab Container Registry](build/gitlab-container-registry.md) | Resolving an image tag to a manifest digest via the GitLab Container Registry API; repository-id path requirement; multi-arch tag size/revision fields |
 | [GHCR Publishing](build/ghcr-publish.md) | Why fine-grained PATs fail, classic PAT scoping, OCI label linkage mechanics, first-publish-private behavior |
+| [GitHub Workflow and Review Gates](build/github-workflow-and-review-gates.md) | `pull_request_review_thread` is not a workflow trigger, PR author cannot self-approve, code-owner review of author-only files |
 | [PyInstaller Windows Installer](build/pyinstaller-windows-installer.md) | PyInstaller/Inno Setup behaviors: astropy hook vs pytest, `copy_metadata`, hiddenimports, GUI+console exes, Inno Setup missing from GitHub Windows runners, conflicting `git+` pins |
 | [Local Workflow Testing](build/local-workflow-testing.md) | How act works, runner image internals, security risks, runner-image differences from GitHub-hosted |
 
@@ -96,7 +97,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [GitHub Projects v2 and gh](common/github-projects-v2-and-gh.md) | Polling cost, single-select option replacement, view API limits, `since` filters, rate limits, `gh` quoting on PowerShell 5.1, `--attach`, submitted reviews clearing review requests |
 | [PowerShell 5.1 Traps](common/powershell-5-1-traps.md) | `ConvertFrom-Json` array unrolling, case-insensitive variables, ANSI source, `Set-Content` BOM |
 | [GNU tar mtime Handling](common/tar-mtime.md) | Default format stores whole-second mtimes (extraction truncates nanoseconds), `--newer` tests mtime or ctime while `--newer-mtime` tests mtime only, filtering without traversal effect, consequences for mtime-based delta transfers |
-| [Windows 11 and PowerShell 5.1](common/windows-11-and-powershell-5-1.md) | Windows 11 Home gaps, `conhost --headless`, whisper.cpp on Windows, PowerShell 5.1 traps |
+| [Windows 11 and PowerShell 5.1](common/windows-11-and-powershell-5-1.md) | Windows 11 Home gaps, `conhost --headless`, whisper.cpp on Windows, PowerShell 5.1 traps, slow `Get-CimInstance` under load |
 | [VS Code / GNOME Window Calls](common/vscode-gnome-window-calls.md) | `wm_class` is `com.microsoft.VSCode` not `code`; shared pid across windows makes terminal-tab attribution unobservable; `List` response shape, null-title guard, title-to-workspace extraction; `gdbus` vs `psutil.children(recursive=True)` call cost |
 
 ## [Containers](containers/)
@@ -112,7 +113,8 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 
 | Doc | Description |
 |---|---|
-| [Bot REST API](discord/bot-rest-api.md) | Send/reaction endpoints, headers, limits, permission bits, intents, polls, voice messages |
+| [Bot REST API](discord/bot-rest-api.md) | Send/reaction endpoints, headers, limits, permission bits, intents, polls, voice messages, upload limits |
+| [Developer Portal and Client](discord/developer-portal-and-client.md) | Private application install-link quirk, Developer Mode location, Copy User ID in the Windows app |
 | [Threads](discord/threads.md) | Docs-sourced: auto-unarchive, permissions, archive durations, limits, deletion |
 | [Thread titles](discord/thread-titles.md) | Card thread titles only change on board status; attention is a bell reaction, not a title emoji |
 
@@ -177,6 +179,20 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Tkinter](python/tkinter.md) | Menu keyboard shortcuts: underline parameter is visual only, XWayland focus issues, bind_all() requirement, toplevel `<Key>` handler starving bind_all, deriving shortcuts from underline, dock-type/overrideredirect windows not taking click focus; text tag bindings vs embedded widgets for row controls; synthesizing clicks on text tags |
 | [Web Frameworks](python/web-frameworks.md) | FastAPI/uvicorn HTTPS with self-signed certs; browser acceptance, curl -k, dev vs production TLS |
 | [ddgs Metasearch](python/ddgs-metasearch.md) | `ddgs` is a nine-backend metasearch layer; `ENGINES` registry; silent fallback on bad backend names; result diversity per call vs across calls; wikipedia/grokipedia as lookups; yahoo is Bing-powered; TLS fingerprint as anti-bot discriminator |
+
+## [Node.js](node/)
+
+| Doc | Description |
+|---|---|
+| [TypeScript and Type Stripping](node/typescript-native-and-type-stripping.md) | Node 26 runs `.ts` directly, TypeScript 7 native compiler with `--ignore-scripts`, tsconfig flags, `node --test` coverage |
+| [Windows Named Pipes](node/windows-named-pipes.md) | No ACL on named pipes from Node; names enumerable by local users |
+
+## [Web](web/)
+
+| Doc | Description |
+|---|---|
+| [file:// Navigation](web/file-url-navigation.md) | http(s) pages cannot navigate to `file://` or UNC links |
+| [MediaRecorder Formats](web/mediarecorder-formats.md) | No common recording format across browsers; probe and sniff |
 
 ## Guiding Principles
 
