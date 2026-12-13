@@ -57,6 +57,7 @@ When adding a new knowledgebase doc:
 - [build/local-workflow-testing.md](build/local-workflow-testing.md) — how act works, runner image internals, security risks, runner-image differences from GitHub-hosted
 - [build/fabcheck.md](build/fabcheck.md) — fabcheck tool internals: language coverage, dist-name resolution modes, known gaps
 - [build/pyinstaller-windows-installer.md](build/pyinstaller-windows-installer.md) — PyInstaller/Inno Setup Windows installer behaviors: astropy hook failing with pytest installed, `copy_metadata` for importlib.metadata version reads, hiddenimports for run-time imports, one-Analysis GUI+console exes, Linux binutils need, Inno Setup absent from GitHub Windows runners, conflicting `git+` pins
+- [build/github-workflow-and-review-gates.md](build/github-workflow-and-review-gates.md) — `pull_request_review_thread` is not a workflow trigger (workflow-file-issue failed run on every push), PR author cannot self-approve, code-owner review of author-only files needs admin bypass
 - [build/gitlab-container-registry.md](build/gitlab-container-registry.md) — resolving an image tag to a manifest digest via the GitLab Container Registry API
 
 ## Claude Code
@@ -109,7 +110,7 @@ When adding a new knowledgebase doc:
 - [common/github-projects-v2-and-gh.md](common/github-projects-v2-and-gh.md) — Projects v2 polling cost, single-select option replacement keeping item values, view API limits, `since` filters, rate-limit behavior, `gh` quoting on PowerShell 5.1, `--attach` uploads, submitted reviews clearing review requests
 - [common/powershell-5-1-traps.md](common/powershell-5-1-traps.md) — `ConvertFrom-Json` array unrolling, case-insensitive variables, ANSI source without BOM, `Set-Content` BOM
 - [common/tar-mtime.md](common/tar-mtime.md) — GNU tar mtime handling: default format stores whole seconds (extraction truncates nanoseconds), `--newer` tests mtime or ctime while `--newer-mtime` tests mtime only, filtering does not affect directory traversal, consequences for mtime-based delta transfers
-- [common/windows-11-and-powershell-5-1.md](common/windows-11-and-powershell-5-1.md) — Windows 11 Home missing features, `conhost --headless`, whisper-cli VC runtime exit code, Autologon, whisper.cpp Windows releases/model speed, PowerShell 5.1 ExitCode/stderr/BOM/alias traps
+- [common/windows-11-and-powershell-5-1.md](common/windows-11-and-powershell-5-1.md) — Windows 11 Home missing features, `conhost --headless`, whisper-cli VC runtime exit code, Autologon, whisper.cpp Windows releases/model speed, `Get-CimInstance Win32_Process` slow under load, PowerShell 5.1 ExitCode/stderr/BOM/alias traps
 - [common/vscode-gnome-window-calls.md](common/vscode-gnome-window-calls.md) — GNOME `window-calls` extension facts for VS Code windows: `wm_class` is `com.microsoft.VSCode` not `code`, shared pid across windows making terminal-tab attribution unobservable, `List` response shape and null-title guard, title-to-workspace extraction, `gdbus` vs `psutil.children(recursive=True)` call cost
 
 Standards counterpart: [standards/common/documentation-diagrams.md](https://github.com/jewzaam/standards/blob/main/common/documentation-diagrams.md) — prescriptive rules for diagram structure
@@ -122,7 +123,8 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 
 ## Discord
 
-- [discord/bot-rest-api.md](discord/bot-rest-api.md) — message send and reaction endpoints, required headers and limits, permission bits, invite URL, Message Content intent, poll limits, voice message format
+- [discord/bot-rest-api.md](discord/bot-rest-api.md) — message send and reaction endpoints, required headers and limits, permission bits (summing to the invite value), invite URL, Message Content intent and application flags, poll limits, voice message flag and format, upload size limits
+- [discord/developer-portal-and-client.md](discord/developer-portal-and-client.md) — private application needs Install Link set to None, Developer Mode location, Copy User ID in the Windows app
 
 ## .NET
 
@@ -171,3 +173,13 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 - [python/tkinter.md](python/tkinter.md) — Tkinter menu keyboard shortcuts (underline parameter is visual only, XWayland focus issues, bind_all() requirement, toplevel `<Key>` handler returning "break" starves bind_all, deriving shortcuts from entry underline + invoke(), dock-type/overrideredirect windows not taking click focus), Unicode rendering (supplementary plane broken on Linux), Canvas scroll events (embedded widgets consume events), ttk.Notebook scroll-to-change-tab behavior, text tag bindings vs embedded widgets for row controls (line-height and widget-count cost, tag_bind replaces rather than accumulates), synthesizing clicks on text tags (Motion first, ButtonPress/Release pair)
 - [python/web-frameworks.md](python/web-frameworks.md) — FastAPI/uvicorn HTTPS with self-signed certs (browser acceptance requirement, curl -k flag, dev vs production TLS)
 - [python/ddgs-metasearch.md](python/ddgs-metasearch.md) — `ddgs` is a nine-backend metasearch layer not a DuckDuckGo client; `ENGINES` registry; silent fallback on unknown backend names; per-call vs cross-call result diversity; wikipedia/grokipedia as lookups not indexes; yahoo backend is Bing-powered; backend availability volatility; TLS fingerprint as the anti-bot discriminator
+
+## Node.js
+
+- [node/typescript-native-and-type-stripping.md](node/typescript-native-and-type-stripping.md) — Node 26 runs `.ts` directly (type stripping, erasable syntax, `.ts` import extensions), TypeScript 7 native compiler installs with `--ignore-scripts`, tsconfig flags, `node --test` coverage thresholds
+- [node/windows-named-pipes.md](node/windows-named-pipes.md) — Node cannot set a named-pipe ACL on Windows; pipe names are enumerable by other local users
+
+## Web
+
+- [web/file-url-navigation.md](web/file-url-navigation.md) — http(s) pages cannot navigate to `file://` or UNC links; silent click, "Not allowed to load local resource"
+- [web/mediarecorder-formats.md](web/mediarecorder-formats.md) — MediaRecorder has no common audio format across Chromium, Firefox and Safari; probe `isTypeSupported` and sniff the real container
