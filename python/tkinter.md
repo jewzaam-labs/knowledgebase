@@ -183,3 +183,14 @@ This is what makes Tkinter widget wiring testable under Xvfb. It does not make
 appearance testable — Xvfb has no window manager and different fonts, so
 geometry, decoration, and glyph-rendering behavior still have to be checked on
 a real desktop.
+
+## Treeview Item Ids, Windows Scrollbars, Entry Hints
+
+Observed with Python 3.14 on Windows 11 (Tk 9.0.4).
+
+- **A Treeview item id cannot be the empty string.** `tree.insert("", "end", iid="")` does not mean "choose an id": a second insert fails with `TclError: Item  already exists`, which stops the rest of a redraw loop and leaves the list empty. When rows are keyed by data that can be empty (a name), map the empty value to a private id (for example a private-use character) and map it back when reading the selection.
+- **`ttk.Scrollbar` on Windows 11 is a hairline.** The themed horizontal scrollbar is very thin and easy to miss on a wide, sideways-scrolling table. The classic `tk.Scrollbar(orient="horizontal", width=18)` is clearly visible. A scrollbar alone did not make hidden columns obvious to a user; a coloured band with an arrow on each side that has content out of view did.
+- **Canvas scroll steps.** Setting `xscrollincrement` on a Canvas to the width of one column makes `xview_scroll(step, "units")`, the mouse wheel and an arrow click move exactly one column.
+- **Entry placeholder text.** `tk.Entry(placeholder="(camera)", placeholderforeground="grey")` worked on Tk 9.0.4 and shows grey text in an empty field without putting a value in it. Behavior on Tk 8.6 was not tested.
+- **Entry background.** A `ttk.Entry` background cannot be coloured per state with `bg`; use `tk.Entry`, where `bg` and `disabledbackground` take effect, when a cell must show states such as edited, error or disabled.
+- **Floats in staged text.** Formatting with `f"{value:g}"` keeps six significant digits, so text that is later saved as the value rounds it. Use `repr()` for non-integers when the text is the data.
