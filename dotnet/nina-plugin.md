@@ -652,7 +652,53 @@ in the manifest repo) to fire on a version-tag push. It builds, hashes,
 generates the manifest, and opens the PR in one workflow — eliminating
 the recompile-invalidates-hash trap.
 
-## 11. Pitfalls — do-not list
+## 11. Sequencer instructions
+
+Facts observed on NINA 3.2.0.9001. Worked example:
+[jewzaam-labs/nina-multi-filter-sky-flats](https://github.com/jewzaam-labs/nina-multi-filter-sky-flats).
+
+### 11.1 Validation and run order
+
+- NINA calls `IValidatable.Validate()` when the sequence starts (the
+  pre-start list) and again from `SequenceItem.Run` just before
+  `Execute`, when `Status` is already `RUNNING`.
+- If `Validate()` returns false, `Run` throws
+  `SequenceEntityFailedValidationException` with the joined `Issues` and
+  `Execute` never runs, so an error raised inside `Execute` is never seen.
+  To tell the user at run time, log and call `Notification.ShowError`
+  inside `Validate()` when `Status == RUNNING`.
+- Missing required equipment is reported through `Issues` (`SwitchFilter`
+  and `TakeExposure` do this); there is no separate required-equipment
+  registration. NINA's own `Loc.Instance` keys cover the equipment
+  messages (`LblCameraNotConnected`, `LblFilterWheelNotConnected`).
+- `SequenceItem.Run` has an attempts loop: if the instruction throws and
+  `Attempts > 1`, `Execute` restarts from the start.
+
+### 11.2 Status bar text
+
+Status bar text comes from
+`progress.Report(new ApplicationStatus { Source, Status })`. An empty
+`Status` clears the entry for that `Source`. A note left reported after a
+cancel stays until cleared, so clear it in a `finally` block.
+
+### 11.3 Wrapping a built-in instruction
+
+A plugin can construct NINA's `NINA.Sequencer.SequenceItem.FlatDevice.SkyFlat`
+itself. The constructor takes 8 arguments in 3.2.0.9001 (profile, camera,
+telescope, imaging, imageSave, imageHistory, filterWheel, twilight); NINA's
+development branch has 9 (adds `ISymbolBroker`). `SequenceItem.Run` catches
+non-cancel exceptions, so a wrapped instruction's failure is swallowed;
+completion is read from `GetIterations().CompletedIterations` and
+`DeterminedHistogramADU`.
+
+### 11.4 Saved sequences and assembly names
+
+A saved sequence stores the plugin assembly name in each item's `$type`
+(`"Namespace.Class, Assembly"`). Renaming the assembly or namespace breaks
+saved sequences; text-replacing the old assembly name with the new one in
+the `.json` restores them.
+
+## 12. Pitfalls — do-not list
 
 1. **Do not** bundle NINA-shipped assemblies in the plugin output folder
    (§2).

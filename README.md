@@ -49,6 +49,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 |---|---|
 | [fabcheck](build/fabcheck.md) | Fabcheck tool internals: language coverage, dist-name resolution modes, gaps |
 | [GitLab Container Registry](build/gitlab-container-registry.md) | Resolving an image tag to a manifest digest via the GitLab Container Registry API; repository-id path requirement; multi-arch tag size/revision fields |
+| [GitHub Actions Required Checks](build/github-actions-required-checks.md) | `pull_request_review_thread` not a workflow trigger, merge-ref workflow file, same-name check runs accumulating, required check pending until it runs, skipped jobs passing, `mergeStateStatus`/`mergeable` values |
 | [GHCR Publishing](build/ghcr-publish.md) | Why fine-grained PATs fail, classic PAT scoping, OCI label linkage mechanics, first-publish-private behavior |
 | [GitHub Workflow and Review Gates](build/github-workflow-and-review-gates.md) | `pull_request_review_thread` is not a workflow trigger, PR author cannot self-approve, code-owner review of author-only files |
 | [PyInstaller Windows Installer](build/pyinstaller-windows-installer.md) | PyInstaller/Inno Setup behaviors: astropy hook vs pytest, `copy_metadata`, hiddenimports, GUI+console exes, Inno Setup missing from GitHub Windows runners, conflicting `git+` pins |
