@@ -36,3 +36,9 @@ Tested on a Windows 11 Home laptop.
 A PowerShell `Get-CimInstance Win32_Process` lookup (used to read a process
 start time or owner) can take longer than 15 s on a 2-core machine under test
 load. Treat a timeout as "unknown", not "process gone".
+
+## Git Bash (MSYS2) argument conversion
+
+- Git Bash rewrites command-line arguments that look like POSIX paths before a native Windows program sees them. `openssl req -subj "/CN=host"` arrives as `C:/Program Files/Git/CN=host`, and openssl fails with "subject name is expected to be in the format /type0=value0...". Set `MSYS_NO_PATHCONV=1` and `MSYS2_ARG_CONV_EXCL='*'` in the script (harmless on Linux) or write `//CN=host`.
+- `curl.exe` shipped with Windows uses Schannel: `--cacert` with a private CA can still fail with exit 60. Verify such certificates with openssl (`openssl s_client -CAfile ...`) or Node `https.get({ ca })` instead.
+- Python on Windows writing files in text mode produces CRLF line endings, which fail prettier's check in repos that expect LF; open with `newline='\n'` or re-run the formatter.
