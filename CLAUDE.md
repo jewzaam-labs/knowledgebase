@@ -79,6 +79,7 @@ When adding a new knowledgebase doc:
 - [claude-code/otel-native-telemetry.md](claude-code/otel-native-telemetry.md) — native OTEL event types, labels, query_source taxonomy, session state derivation signals
 - [claude-code/workflow-structured-output.md](claude-code/workflow-structured-output.md) — Workflow tool `args` global failure, `agent(schema:)` StructuredOutput mechanism, Ajv validation, schema constraint support matrix
 - [claude-code/websearch-and-subagent-tools.md](claude-code/websearch-and-subagent-tools.md) — WebSearch server-side execution vs WebFetch client-side egress, per-session search budget, non-verbatim results, sub-agent permission-prompt visibility, Bash output visibility
+- [claude-code/caveman-plugin-default-mode.md](claude-code/caveman-plugin-default-mode.md) — caveman plugin 4.2.0 default-mode resolution (env, repo config, user config), headless `sdk-` sessions start inactive unless `CAVEMAN_DEFAULT_MODE` is in the environment, per-session mode files
 
 ## Codex CLI
 
@@ -113,6 +114,7 @@ When adding a new knowledgebase doc:
 - [common/tar-mtime.md](common/tar-mtime.md) — GNU tar mtime handling: default format stores whole seconds (extraction truncates nanoseconds), `--newer` tests mtime or ctime while `--newer-mtime` tests mtime only, filtering does not affect directory traversal, consequences for mtime-based delta transfers
 - [common/windows-11-and-powershell-5-1.md](common/windows-11-and-powershell-5-1.md) — Windows 11 Home missing features, `conhost --headless`, whisper-cli VC runtime exit code, Autologon, whisper.cpp Windows releases/model speed, `Get-CimInstance Win32_Process` slow under load, PowerShell 5.1 ExitCode/stderr/BOM/alias traps, Git Bash (MSYS2) argument path conversion (openssl -subj), Schannel curl.exe and private CAs, Python CRLF writes
 - [common/vscode-gnome-window-calls.md](common/vscode-gnome-window-calls.md) — GNOME `window-calls` extension facts for VS Code windows: `wm_class` is `com.microsoft.VSCode` not `code`, shared pid across windows making terminal-tab attribution unobservable, `List` response shape and null-title guard, title-to-workspace extraction, `gdbus` vs `psutil.children(recursive=True)` call cost
+- [common/openscad-cli-2021.md](common/openscad-cli-2021.md) — OpenSCAD 2021.01 command line: `-D` strings, no `--backend`, headless PNG with `--camera`, 2D SVG export, `rotate_extrude(angle)`, CGAL STL export of unions with text taking minutes
 
 Standards counterpart: [standards/common/documentation-diagrams.md](https://github.com/jewzaam/standards/blob/main/common/documentation-diagrams.md) — prescriptive rules for diagram structure
 
