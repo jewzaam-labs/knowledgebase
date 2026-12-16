@@ -73,6 +73,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Workflow Structured Output](claude-code/workflow-structured-output.md) | Workflow `args` global failure, `agent(schema:)` mechanism, Ajv validation, schema constraints |
 | [Headless stream-json Sessions](claude-code/headless-stream-json-sessions.md) | Persistent `claude -p` session, context size from last API call, AskUserQuestion control requests, `--session-id`/`--resume` errors, `--strict-mcp-config`, usage-limit windows, exit 0 on failed work, background Bash waits |
 | [WebSearch and Sub-Agent Tools](claude-code/websearch-and-subagent-tools.md) | WebSearch server-side execution vs WebFetch client-side egress, per-session search budget, non-verbatim results, sub-agent permission-prompt visibility, Bash output visibility |
+| [Caveman Plugin Default Mode](claude-code/caveman-plugin-default-mode.md) | Default-mode resolution order; headless `sdk-` sessions start inactive unless `CAVEMAN_DEFAULT_MODE` is set in the environment; per-session mode files |
 
 ## [Codex CLI](codex-code/)
 
@@ -100,6 +101,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [GNU tar mtime Handling](common/tar-mtime.md) | Default format stores whole-second mtimes (extraction truncates nanoseconds), `--newer` tests mtime or ctime while `--newer-mtime` tests mtime only, filtering without traversal effect, consequences for mtime-based delta transfers |
 | [Windows 11 and PowerShell 5.1](common/windows-11-and-powershell-5-1.md) | Windows 11 Home gaps, `conhost --headless`, whisper.cpp on Windows, PowerShell 5.1 traps, slow `Get-CimInstance` under load |
 | [VS Code / GNOME Window Calls](common/vscode-gnome-window-calls.md) | `wm_class` is `com.microsoft.VSCode` not `code`; shared pid across windows makes terminal-tab attribution unobservable; `List` response shape, null-title guard, title-to-workspace extraction; `gdbus` vs `psutil.children(recursive=True)` call cost |
+| [OpenSCAD CLI 2021.01](common/openscad-cli-2021.md) | `-D` string quoting, no `--backend`, headless PNG renders, 2D SVG export, `rotate_extrude(angle)`, slow CGAL STL export of unions with text |
 
 ## [Containers](containers/)
 
