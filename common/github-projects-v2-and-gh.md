@@ -29,6 +29,22 @@ from GitHub documentation and were not run.
   (`gh project item-edit`) does not change the issue's own `updated_at`, so
   a REST `?since=` poll of issues does not see board moves. Board column
   changes have to be read from the project items themselves.
+- Verified by running it: `rateLimit(dryRun: true) { cost }` added to a query
+  returns its point cost without running it. A PR search of 50 results that
+  asked, per PR, for review requests, the last commit's check contexts,
+  reviews, and `reviewThreads(first: 50) { nodes { comments(first: 1) } }`
+  cost 27.5 points per search. The thread comments (50 PRs x 50 threads)
+  dominated. Two searches of 30 results with `reviewThreads(last: 30)` cost
+  21 together. Six of the original searches
+  polled every minute used about 9900 points an hour, twice
+  the 5000-point budget.
+- Verified by running it: in issue/PR search, repeating the `user:`
+  qualifier ORs the owners: `is:pr is:open user:a user:b` returned 22 when
+  `user:a` alone returned 14 and `user:b` alone 8. One search can therefore
+  cover several owners.
+- `reviewThreads(first: N)` returns the oldest threads, so on a PR with
+  more than N threads the newest review findings are missed. Use
+  `last: N` to read the newest ones.
 
 ## Rate limiting
 
