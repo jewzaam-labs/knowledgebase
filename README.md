@@ -180,7 +180,8 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 |---|---|
 | [Cross-Platform](python/cross-platform.md) | Microsoft Store alias mechanism; SAC blocks pip .exe shims |
 | [Tkinter](python/tkinter.md) | Menu keyboard shortcuts: underline parameter is visual only, XWayland focus issues, bind_all() requirement, toplevel `<Key>` handler starving bind_all, deriving shortcuts from underline, dock-type/overrideredirect windows not taking click focus; text tag bindings vs embedded widgets for row controls; synthesizing clicks on text tags |
-| [Web Frameworks](python/web-frameworks.md) | FastAPI/uvicorn HTTPS with self-signed certs; browser acceptance, curl -k, dev vs production TLS |
+| [Web Frameworks](python/web-frameworks.md) | FastAPI/uvicorn HTTPS with self-signed certs; browser acceptance, curl -k, dev vs production TLS; uvicorn behind a reverse proxy: client address and scheme need `FORWARDED_ALLOW_IPS` |
+| [Pillow](python/pillow.md) | Decompression-bomb guard is process-global with two thresholds (warning, error at twice the limit); bare `Image.open` is order-dependent |
 | [ddgs Metasearch](python/ddgs-metasearch.md) | `ddgs` is a nine-backend metasearch layer; `ENGINES` registry; silent fallback on bad backend names; result diversity per call vs across calls; wikipedia/grokipedia as lookups; yahoo is Bing-powered; TLS fingerprint as anti-bot discriminator |
 
 ## [Node.js](node/)
