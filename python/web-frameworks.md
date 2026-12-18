@@ -13,3 +13,16 @@ When a FastAPI backend runs `make dev` with uvicorn TLS options (`--ssl-certfile
 **Provenance**: observed in a local Nexus development environment (FastAPI backend on `https://localhost:8000`, React frontend on `http://localhost:5173`).
 
 This is dev-environment behavior only. Production deployments use proper certificates via ingress/route TLS termination at the platform layer (Kubernetes Ingress, OpenShift Route), not uvicorn's `--ssl-*` flags.
+
+## uvicorn Behind a Reverse Proxy: Client Address and Scheme
+
+uvicorn enables `proxy_headers` by default but trusts `X-Forwarded-For` / `X-Forwarded-Proto` only from the addresses in `forwarded_allow_ips`. When that option is not passed it comes from the `FORWARDED_ALLOW_IPS` environment variable, and without the variable it is `127.0.0.1,::1` (read in `uvicorn/config.py`, uvicorn 0.54.0).
+
+Behind a Kubernetes ingress (the proxy is another pod, not loopback) the headers are therefore ignored unless the variable or option is set:
+
+- `request.client.host` (Starlette/FastAPI) is the ingress pod's address for every request. Anything keyed on it (rate limits, login throttles, audit lines) sees all clients as one. A per-client lockout becomes a lockout for everybody.
+- `request.url.scheme` is `http` even when the ingress terminates TLS, so logic such as `secure=request.url.scheme == "https"` on a cookie silently drops the `Secure` flag.
+
+Setting `FORWARDED_ALLOW_IPS` to the ingress pod network (or `--forwarded-allow-ips` on the command line, or the `forwarded_allow_ips` argument of `uvicorn.run`) restores both. `*` trusts every peer and is only safe when nothing but the proxy can reach the port.
+
+**Provenance**: found while reviewing a Starlette admin service deployed behind Traefik on k3s; the default was read from the installed uvicorn source.
