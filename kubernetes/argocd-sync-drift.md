@@ -36,6 +36,28 @@ bumps. `Synced` after a values-file edit is easy to misread as "my edit
 reached the cluster" when in fact the rendered output was unchanged and
 nothing new was ever sent to the API server.
 
+## StatefulSet `volumeClaimTemplates` drift on `apiVersion` and `kind`
+
+The API server fills `apiVersion: v1` and `kind: PersistentVolumeClaim` into every
+`volumeClaimTemplates` entry. A Helm chart that omits them (the NVIDIA OpenShell
+chart v0.1.13 does) leaves the StatefulSet `OutOfSync` while `Healthy`, with a
+diff of only those two lines. The field is immutable after creation, so
+ignoring it hides no real drift:
+
+```yaml
+ignoreDifferences:
+  - group: apps
+    kind: StatefulSet
+    name: <statefulset>
+    jsonPointers:
+      - /spec/volumeClaimTemplates
+```
+
+A freshly created Argo CD `Application` can also show `OutOfSync` for one
+minute-scale window with a diff of only `syncPolicy.automated.prune: false`
+(the key is at its type default); it cleared on its own and other Applications
+carrying the same line were `Synced`.
+
 ## Grafana datasource provisioning preserves stale UIDs by name match
 
 Grafana's datasource provisioning matches existing datasources by **name**
