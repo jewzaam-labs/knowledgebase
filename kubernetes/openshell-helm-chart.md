@@ -3,7 +3,7 @@
 
 # NVIDIA OpenShell Helm Chart
 
-Verified: 2026-08-25 against chart v0.0.111
+Verified: 2026-08-25 against chart v0.0.111; workspace-mode, CLI and sandbox-start sections 2026-12-19 against chart v0.1.13
 Provenance: read from the chart templates while deploying the gateway on k3s
 under Argo CD
 
@@ -85,6 +85,44 @@ rendering. Charts at v0.0.111 and below have no preflight.
 
 Agent Sandbox v0.4.6 serves `v1alpha1` only.
 
+## Workspace modes decide where sandboxes can run
+
+The Kubernetes driver maps each OpenShell workspace to a namespace. Observed on
+chart v0.1.13 with Agent Sandbox v1.0.14:
+
+- **`shared` (default) cannot use a sandbox namespace other than the release
+  namespace.** Each sandbox's supervisor pod mounts the `ca.crt` of
+  `openshell-client-tls` (`server.tls.clientTlsSecretName`) from *its own*
+  namespace. The chart's cert hook creates that Secret only in the release
+  namespace, and `openshell.workspaceSecretSourceNames` is empty in shared mode, so
+  nothing stages it elsewhere. With `server.sandboxNamespace` set to another
+  namespace the supervisor pod sits in `ContainerCreating` with
+  `FailedMount ... secret "openshell-client-tls" not found`, the CLI reports
+  `stream closed`, and the gateway rolls the sandbox back ("rolled back stale
+  fail-closed sandbox-runtime bootstrap") a few minutes later.
+- **`managed`** creates a namespace per workspace (`openshell-{gateway_id}-{workspace}`)
+  and needs a ClusterRole to create and delete namespaces.
+- **`operator`** maps workspace name to a pre-provisioned namespace of the same
+  name. Set `gatewayConfig."openshell.drivers.kubernetes".workspace_mode: operator`
+  and `operator_namespace_label` (or `operator_namespace_file`); install the
+  `openshell-workspace` chart (same version, OCI `quay.io/ai-openshell/charts`) in
+  each namespace with `workspaceResources.enabled=false` on the gateway release.
+  The gateway stages the client-CA Secret into the namespace itself. It still
+  needs the gateway chart's ClusterRole (cluster-wide list/watch on namespaces
+  and nodes, TokenReview create). A workspace record must exist first
+  (`openshell workspace create --name <ns>`); the CLI's `default` workspace
+  would map to the Kubernetes `default` namespace. The generated mTLS client
+  certificate was allowed to create workspaces.
+- A gateway-only release plus operator namespaces keeps sandbox pods out of the
+  namespace that holds the gateway's TLS keys, JWT signing key and
+  credential-encryption key.
+
+Agent Sandbox's controller builds its manager without a cache namespace option
+(v1.0.14 `main.go`), so it needs cluster-wide get/list/watch on pods, services,
+PVCs and `sandboxes`. Its write verbs (create/delete on pods, services, PVCs)
+can be bound per namespace with a Role and RoleBinding; the controller created
+sandbox pods and PVCs with only that.
+
 ## Values behaviour worth knowing
 
 | Value | Behaviour |
@@ -106,3 +144,22 @@ Agent Sandbox v0.4.6 serves `v1alpha1` only.
   Trixie (2.41) and Ubuntu noble (2.39) work.
 - Upstream publishes **gateway** and **supervisor** container images but no CLI
   runtime image, so a CLI pod means `pip install` into a Python image.
+- **Skew shows as a request error, not a version message.** CLI 0.0.54 against a
+  0.1.13 gateway fails `sandbox create` with `InvalidArgument: workspace_scope is
+  required`; 0.1.9 worked. The CLI's `status` line reports the gateway version.
+- **`openshell gateway add ... --local` (mTLS) overwrites the gateway's `mtls/`
+  directory** (`ca.crt`, `tls.crt`, `tls.key`). For a cluster gateway reached by
+  `kubectl port-forward`, register first, then copy the three files from the
+  `openshell-client-tls` Secret into that directory. Done the other way round the
+  CLI fails with `invalid peer certificate: BadSignature` (and `openssl verify`
+  with error 20), because it verifies against a CA it generated. The directory is
+  `~/.config/openshell/gateways/<name>/mtls`, or
+  `~/snap/openshell/common/.config/openshell/gateways/<name>/mtls` for the snap
+  build.
+- **A locally registered gateway can silently take `sandbox create`.** The snap
+  installer registers a local Docker gateway; if it is the selected gateway the
+  sandbox runs on the workstation (`uname` shows the workstation kernel) and the
+  cluster shows nothing. Check `openshell status` shows the intended server URL
+  first.
+- **Never read Secrets with `kubectl get secret -o custom-columns=...:.data`**:
+  it prints the values, including private keys.
