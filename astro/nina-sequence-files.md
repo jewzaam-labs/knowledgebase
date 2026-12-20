@@ -11,6 +11,14 @@ Facts observed against NINA 3.2.0.9001. Verify against the installed NINA before
 - Binning is a `BinningMode` object (`X`, `Y`). After copy/paste in the UI, later instructions can hold a `{"$ref": "<id>"}` to an earlier binning object instead of their own copy.
 - A `DeepSkyObjectContainer` carries `Name` and `Target.TargetName`; the UI keeps them equal. Its `Target.InputCoordinates` is RA/Dec split into hours/minutes/seconds and sign/degrees/minutes/seconds. Coordinates only matter for instructions inside that container that use them (e.g. Center); the container does not slew by itself.
 
+## Target and profile files
+
+Observed on NINA 3.2.
+
+- A target file is created by dragging a Deep Sky Object container from the Advanced Sequencer onto the Targets panel on the right. It is written to `Documents\N.I.N.A\Targets\<name>.json`. It is not a sequence: the "Save target set" icons write `.ninaTargetSet` and the "Save sequence" icon writes XML.
+- The JSON is a serialized `DeepSkyObjectContainer`: `Target.TargetName`, `Target.PositionAngle`, and `Target.InputCoordinates` with `RAHours`, `RAMinutes`, `RASeconds`, `NegativeDec` (the declination sign is its own field), `DecDegrees`, `DecMinutes`, `DecSeconds`.
+- A profile is `%LOCALAPPDATA%\NINA\Profiles\<guid>.profile`, XML in the namespace `http://schemas.datacontract.org/2004/07/NINA.Profile`. Relevant elements: `Id`, `Name`, `TelescopeSettings/FocalLength` (NaN when unset), `CameraSettings/PixelSize` (um), `FramingAssistantSettings/CameraWidth` and `CameraHeight` (px). The Framing Assistant size is the only sensor size NINA keeps in the profile.
+
 ## Image file pattern tokens
 
 `$$TARGETNAME$$` (the target name of the enclosing container), `$$STARCOUNT$$` and `$$HFR$$` (HFR only when HFR detection is on in NINA's options) are listed in the NINA token list; tokens are case-sensitive. NINA shows a live preview of the resulting file name in the imaging options. Sources: <https://gist.github.com/TaylorBurnham/e1c66000b2ccf335eba89d40a4d82203>, <https://app.astrobin.com/forum/topic/128077/fit-filename-in-nina>.

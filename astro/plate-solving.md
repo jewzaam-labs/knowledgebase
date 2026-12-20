@@ -28,6 +28,19 @@ Observed on Windows 11 while solving stretched and linear astrophotography image
 - On a stretched 6.6 degree jpg it solved with `sigma_threshold=15` and the 80 brightest centroids, `pattern_checking_stars=30`, `match_threshold=1e-3`; lower thresholds with hundreds of centroids did not. The error keyword is `fov_max_error_deg`.
 - `SolveResult.world_to_pixel` returns offsets from the image CENTRE (+x right, +y down).
 
+## astrometry.net on very wide, star-rich images
+
+Source: `solver/augment-xylist.c`; observed on a 5202x3464 px Milky Way field (62x41 degrees).
+
+- `--objs N` cuts the extracted source list to N after sorting by brightness. `-d/--depth` is the number of field objects to look at (1 = the brightest).
+- The `field width` hint means the LONG side of the image. Entering the 41 degree short-side FOV as the width gave a scale 34% too small; the true scale fell outside a +-10% band and there was no solution.
+- simplexy found 11297 sources on a 2000 px preview of that field. With scale and position hints `solve-field` grew from about 28 MB to over 4 GiB within about 40 s and the container was OOMKilled. Bounds that avoid this: `--objs` around 1000 (ASTAP uses about 1000) and a heap `ulimit` on `solve-field`.
+
+## ASTAP output units
+
+- The solution RA is printed as `h: m s` (for example `1: 58 14.29` is 1h58m14.29s, 29.56 degrees), not degrees.
+- In the plate solution matrix output the scale (arcsec/px) is sqrt(a^2+b^2) of the first row.
+
 ## Scale hints for processed jpgs
 
 - A jpg's field is not always the rig's frame. Pixel width x native scale gives the field of a crop at native sampling; a drizzled jpg has half-size pixels (divide), a binned one double; a preview may be the whole frame shrunk.

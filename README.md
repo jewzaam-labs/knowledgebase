@@ -72,6 +72,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Skills](claude-code/skills.md) | Permission enforcement detail, shell injection mechanics, `disable-model-invocation` under headless `-p` |
 | [Workflow Structured Output](claude-code/workflow-structured-output.md) | Workflow `args` global failure, `agent(schema:)` mechanism, Ajv validation, schema constraints |
 | [Headless stream-json Sessions](claude-code/headless-stream-json-sessions.md) | Persistent `claude -p` session, context size from last API call, AskUserQuestion control requests, `--session-id`/`--resume` errors, `--strict-mcp-config`, usage-limit windows, exit 0 on failed work, background Bash waits |
+| [Sub-agent Commits and Git Bash](claude-code/subagent-commit-and-git-bash.md) | Hook-denied sub-agent commits, Git Bash heredoc, UNC path and `/tmp` gotchas |
 | [WebSearch and Sub-Agent Tools](claude-code/websearch-and-subagent-tools.md) | WebSearch server-side execution vs WebFetch client-side egress, per-session search budget, non-verbatim results, sub-agent permission-prompt visibility, Bash output visibility |
 | [Caveman Plugin Default Mode](claude-code/caveman-plugin-default-mode.md) | Default-mode resolution order; headless `sdk-` sessions start inactive unless `CAVEMAN_DEFAULT_MODE` is set in the environment; per-session mode files |
 
@@ -93,6 +94,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [CRLF Line Endings Under WSL](common/crlf-wsl.md) | CRLF silently breaks bash scripts; detection via `file`, one-off `dos2unix`, durable `.gitattributes` prevention |
 | [gdbus GVariant Escaping](common/gdbus-gvariant-escaping.md) | gdbus GVariant double-escaping of quotes in D-Bus extension output, JSON parsing fix |
 | [flock inherited descriptor](common/flock-inherited-descriptor.md) | `flock FILE CMD` lets CMD inherit the lock; `-o` closes the descriptor so killing flock releases it |
+| [GitHub Stacked PRs](common/github-stacked-prs.md) | `gh stack link`, fork PRs cannot be stacked, automatic retarget |
 | [Git Worktrees](common/git-worktrees.md) | One branch per worktree (exact error), isolation, dirty-worktree removal needs `--force` |
 | [Git Remote Discovery](common/git-remote-discovery.md) | Why `origin`/`upstream` are conventions not contracts |
 | [Mermaid Rendering](common/mermaid-rendering.md) | Node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting |
@@ -136,6 +138,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Plate Solving](astro/plate-solving.md) | ASTAP CLI and databases, astrometry.net under Cygwin, tetra3rs thresholds, scale hypotheses for processed jpgs |
 | [Object Lookup Services](astro/object-lookup-services.md) | SIMBAD mirror and TAP quirks, CDS Sesame, closed AstroBin API |
 | [NINA Target Scheduler](astro/nina-target-scheduler.md) | Target Scheduler plugin: which filter is taken first, exposure template fields, checking external database edits with the plugin's own API and planner |
+| [NINA Planetarium Integration](astro/nina-planetarium-integration.md) | Stellarium coordinate transfer in NINA 3.2: HTTP endpoints, fields, failure case, one-way, closed enum |
 | [NINA Sequence Files](astro/nina-sequence-files.md) | Generating and checking NINA 3.2 sequence JSON with NINA's own classes, instruction types, file pattern tokens, UI automation limits |
 | [PixInsight XISF astrometric solution](astro/pixinsight-xisf-astrometric-solution.md) | WBPP/ImageSolver solution stored as XISF properties, header layout, Float32 pixel data, master-to-jpg rotation matching |
 
@@ -156,6 +159,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [OpenShell Helm Chart](kubernetes/openshell-helm-chart.md) | chart named `helm-chart` so `nameOverride` decides resource names; `fullnameOverride` renames resources but NOT selector labels (StatefulSet rename hazard); `lookup`-based credential KEK regenerates under `helm template`/Argo; agent-sandbox preflight `fail`; silently-ignored `service.annotations`; manylinux_2_39-only wheels; no CLI/gateway version negotiation |
 | [Tailscale Kubernetes Operator](kubernetes/tailscale-operator.md) | ClusterIP Service exposure, port=tailnet-port mapping, port 443 for portless URLs, L4 TCP passthrough (no TLS termination) |
 | [PodSecurity Restricted Pod](kubernetes/podsecurity-restricted-pod.md) | Admission-rejection wall-of-text format and why it surfaces only at admission |
+| [OOMKilled Process Group](kubernetes/oomkilled-process-group.md) | OOMKilled kills all container processes, requeue crash loop, emptyDir survival |
 | [Resource Limits](kubernetes/resource-limits.md) | CFS bandwidth controller throttling mechanics; why CPU limits hurt |
 
 ## [Observability](observability/)
