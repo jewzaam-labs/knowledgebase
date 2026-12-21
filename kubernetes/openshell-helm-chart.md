@@ -163,3 +163,17 @@ sandbox pods and PVCs with only that.
   first.
 - **Never read Secrets with `kubectl get secret -o custom-columns=...:.data`**:
   it prints the values, including private keys.
+- **An unpullable workload image is reported as `ConfigurationPending`.** With an
+  image the cluster cannot pull (a private GHCR package is answered "not found" to
+  an anonymous pull, or the digest does not exist), `sandbox create` waits 300 s on
+  `ConfigurationPending: Waiting for effective configuration validation before
+  workload activation` and the gateway then logs `rolled back stale fail-closed
+  sandbox-runtime bootstrap`. The pull error (`ErrImagePull`, `ImagePullBackOff`)
+  is only in the sandbox pod's Kubernetes events.
+- **`openshell policy lint` is in the 0.1.13 docs but not in CLI 0.1.9** (`error:
+  unrecognized subcommand 'lint'`). The gateway validates the policy at sandbox
+  create regardless.
+- **A provider profile cannot be deleted while a provider references it**
+  (`provider profile '<id>' is in use by providers: <name>`, gRPC status 9). A
+  script that creates providers with a changing name leaves one behind when its
+  cleanup is interrupted; fixed object names let the next run remove it.
