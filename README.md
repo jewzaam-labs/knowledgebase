@@ -42,6 +42,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | Doc | Description |
 |---|---|
 | [PixInsight headless automation](astrophotography/pixinsight-headless-automation.md) | Running PixInsight 1.9.6 scripts without the GUI: command-line flags, settings slots, PJSR gotchas, loading the Canon Banding Reduction engine, RC-Astro BlurX/NoiseX/StarX timings and parameters, PixelMath symbols, MMT layers, stars-layer behaviour, UI Automation and DPI traps |
+| [Sky vs panel flats: dust-donut depth](astrophotography/sky-vs-panel-flats-dust-donut-depth.md) | Why a flat's dust donuts can be deeper than in the lights it corrects (green-only case): shadow-depth physics, the documented flat-exposure fix, spectral and stray-light mismatch, filter-position counter-explanation, tests that separate them |
 
 ## [Build and CI/CD](build/)
 

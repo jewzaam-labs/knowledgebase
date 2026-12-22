@@ -50,6 +50,7 @@ When adding a new knowledgebase doc:
 ## Astrophotography
 
 - [astrophotography/pixinsight-headless-automation.md](astrophotography/pixinsight-headless-automation.md) — PixInsight 1.9.6 headless runs: `--automation-mode --run` flags and settings slots, silent-failure traps in PJSR scripts, `#define` macros vs `eval`, loading the Canon Banding Reduction engine without its dialog, RC-Astro BlurX/NoiseX/StarX parameters and CPU timings, PixelMath `symbols`, MMT layer array, near-zero stars layers, GUI automation on scaled displays
+- [astrophotography/sky-vs-panel-flats-dust-donut-depth.md](astrophotography/sky-vs-panel-flats-dust-donut-depth.md) — why a flat's dust donuts can be deeper than in the lights it corrects (sky vs panel flats, green-only case): shadow-depth physics, the one documented flat-exposure fix, spectral and stray-light mismatch, filter-position counter-explanation, tests that separate them
 
 ## Build and CI/CD
 
