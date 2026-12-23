@@ -127,3 +127,11 @@ objects hit it.
 
 > The prescriptive counterpart is simply: trigger ad-hoc backups from the
 > Longhorn UI rather than by creating `backup.longhorn.io` objects directly.
+
+## RWO volumes and same-node rolling updates
+
+Kubernetes treats ReadWriteOnce as per node: it "can allow multiple pods to access the volume when the pods are running on the same node" ([persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)). Observed on a k3s + Longhorn cluster: a second pod on the same node mounts the same RWO PVC while the first is still running.
+
+- `RollingUpdate` with `maxSurge: 1`, `maxUnavailable: 0` plus a required `podAffinity` on the app's own label with `topologyKey: kubernetes.io/hostname` gave zero-downtime rollouts: the new pod was Ready in about 2 s, then the old pod terminated.
+- The app must tolerate two instances overlapping (for example job leases with heartbeats).
+- Risk: if the node dies, the replacement pod waits on the affinity until the old pod is deleted.
