@@ -76,3 +76,29 @@ regardless of that value. The workaround observed: set
 `defaultDatasourceEnabled: false` and add an explicit
 `additionalDataSources` entry with the desired UID instead of relying on the
 sidecar-generated one.
+
+## A resource whose `data` a person edits by hand: ignore it and respect the ignore
+
+Seeded-once, hand-edited objects (for example a ConfigMap holding a list the
+operator maintains with `kubectl edit`) must not be reverted by `selfHeal` or
+by a sync. Observed requirements, Argo CD v2.13.2:
+
+- `spec.ignoreDifferences` with `jsonPointers: [/data]` for that object keeps
+  the Application `Synced` and gives `selfHeal` nothing to repair.
+- That alone is a display setting: the Argo CD sync-options documentation
+  ([sync options](https://argo-cd.readthedocs.io/en/release-2.13/user-guide/sync-options/#respect-ignore-difference-configs))
+  says that by default the ignore config is used only for computing the diff
+  and "during the sync stage, the desired state is applied as-is". A sync
+  therefore still writes the git version over the live one unless the
+  Application also sets the sync option `RespectIgnoreDifferences=true`.
+- The same page says the option takes effect for a resource that already
+  exists, so the first sync seeds it and later syncs leave `/data` alone.
+- `argocd.argoproj.io/sync-options: Prune=false` on the object keeps a later
+  removal from git from deleting the live copy.
+- Open Argo CD issue reports describe `RespectIgnoreDifferences` combined with
+  `ServerSideApply=true` leaving ignored fields in an unexpected state. Putting
+  the hand-edited object in its own Application keeps that risk away from the
+  Deployments of the same workload. Verify once after the first sync: edit the
+  object, hard-refresh the Application, and check the edit survived.
+- Mount such a ConfigMap as a **directory**, not with `subPath`: Kubernetes
+  never updates a `subPath` mount when the ConfigMap changes.

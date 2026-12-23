@@ -177,3 +177,37 @@ sandbox pods and PVCs with only that.
   (`provider profile '<id>' is in use by providers: <name>`, gRPC status 9). A
   script that creates providers with a changing name leaves one behind when its
   cleanup is interrupted; fixed object names let the next run remove it.
+
+## PKI: the built-in certificate hook, the chart's cert-manager mode, and external TLS Secrets
+
+Chart 0.1.13 (tag `v0.1.13`, `deploy/helm/openshell/`), read from the chart
+sources, not run:
+
+- With the default `pkiInitJob` hook the CA is generated in memory and only the
+  server and client certificate Secrets (`tls.crt`, `tls.key`, `ca.crt`) are
+  stored; the CA key is never kept (`crates/openshell-server/src/certgen.rs`,
+  lines 300-328). No further certificate can be signed afterwards, so a second
+  client identity cannot be issued from that PKI.
+- `certManager.enabled=true` creates a self-signed `Issuer`, a CA `Certificate`
+  and a CA `Issuer` in the release namespace (`templates/cert-manager-pki.yaml`,
+  lines 4-40). Another namespace cannot reference a namespaced `Issuer`, and an
+  external issuer is accepted only for one extra server certificate with public
+  host names, not for the client certificate.
+- With `pkiInitJob.enabled=false` and `certManager.enabled=false` no hook runs
+  (`templates/certgen.yaml` line 4); the server certificate is the Secret named
+  by `server.tls.certSecretName`, the client CA is the `ca.crt` of the Secret
+  named by `server.tls.clientCaSecretName` (`templates/_gateway-workload.tpl`
+  lines 312-318), and the Secret `server.tls.clientTlsSecretName` must exist.
+  Certificates issued by one cluster-scoped cert-manager CA fit this (see
+  [cert-manager cluster CA](cert-manager-cluster-ca.md)).
+- A second client identity is enabled with
+  `gatewayConfig."openshell.gateway.mtls_auth".operator_enabled: true`: the
+  gateway then treats a client certificate that chains to its client CA and has
+  exactly `OU=operator` as an operator, with gateway-wide administration across
+  workspaces and permission to call `GetProviderCredentials` (chart
+  `README.md` lines 598-600 and the
+  [authentication page](https://docs.nvidia.com/openshell/v0.1.13/how-it-works/gateways/authentication.md)).
+  That identity can read a provider's stored credential back.
+- With `pkiInitJob.enabled=false` the chart no longer sets
+  `OPENSHELL_PEER_TLS_CA_FILE`; only gateway-to-gateway relays with more than one
+  replica depend on it.
