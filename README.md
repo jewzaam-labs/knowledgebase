@@ -131,6 +131,12 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Windows UI Testing](dotnet/windows-ui-testing.md) | FlaUI.UIA3, xUnit v3 parallelization, WinForms AccessibleName |
 | [NINA Plugin](dotnet/nina-plugin.md) | NINA 3.x C# plugin: build, MEF, mediators, options, HTTP, logging, publishing |
 
+## [3D Printing](3d-printing/)
+
+| Doc | Description |
+|---|---|
+| [OpenSCAD Mesh Gotchas](3d-printing/openscad-mesh-gotchas.md) | STL artifacts from touching faces, thin overlaps, vertices on cut planes and mismatched facets; `$fn` and `use`; parse limits; Git Bash path traps; checking an STL without a slicer |
+
 ## [Astro](astro/)
 
 | Doc | Description |
