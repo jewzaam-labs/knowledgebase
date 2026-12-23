@@ -120,6 +120,35 @@ files must be carried forward:
 - `~/.claude.json` — auth state that the CLI checks before consulting
   the credential store
 
+### A `claude -p` started from a Bash tool or hook does not inherit `CLAUDE_CODE_OAUTH_TOKEN`
+
+Claude Code's documentation states it ([environment variables](https://code.claude.com/docs/en/env-vars),
+"What the subprocess environment scrub removes"): a `claude -p` run inside a
+hook or Bash command does not inherit `CLAUDE_CODE_OAUTH_TOKEN`, even with
+`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` off. The documented workaround is to set a
+credential such as `ANTHROPIC_API_KEY` in that hook or command. A subscription
+token has no such substitute.
+
+Observed 2026-12-23 in an OpenShell sandbox whose only credential was
+`CLAUDE_CODE_OAUTH_TOKEN` (injected by a provider): a skill made the logged-in
+session run its Python orchestrator through the Bash tool. The session itself
+was authenticated, but every agent the orchestrator launched exited 1 with
+`Not logged in · Please run /login`. The same orchestrator started from a plain
+shell (`openshell sandbox exec`) authenticated.
+
+Two layers can drop the variable, and both have to be cleared:
+
+1. Claude Code, for anything it starts through its Bash tool or hooks (above).
+2. The orchestrator's own child-environment filter. The
+   [jewzaam-reviews](https://github.com/jewzaam/jewzaam-reviews) review
+   orchestrator removes every `CLAUDE*` variable that is not on an allowlist
+   before it spawns `claude -p`; `CLAUDE_CODE_OAUTH_TOKEN` and
+   `CLAUDE_CONFIG_DIR` joined the allowlist in 0.12.21.
+
+Design implication: a subscription token reaches nested `claude -p` runs only
+when the process that holds it launches them from a shell, not through Claude
+Code's Bash tool.
+
 ## Kubernetes deployment quirk (cross-cutting)
 
 This is not Anthropic-specific but bites every service that consumes

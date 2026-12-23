@@ -291,6 +291,30 @@ Tokens are NOT bind-mounted from the host. The JWT lives at `/etc/openshell/auth
 
 `podman cp` can write to the overlay on a stopped container; the change persists until the container is removed. `podman restart` resets the overlay — must stop, cp, then start (not restart).
 
+## Provider-Injected Credentials and the CLI
+
+Observed on OpenShell 0.1.13 gateways with a 0.1.9 CLI, Kubernetes driver.
+
+- **The sandbox sees a placeholder, not the secret.** A provider credential
+  declared with env var `CLAUDE_CODE_OAUTH_TOKEN` appeared inside the sandbox
+  as `openshell:resolve:env:` followed by more characters (66 in total); the
+  proxy swaps the real value on egress to the endpoints in the provider
+  profile. `claude -p` run directly through `sandbox exec` completed a request
+  with it, and a scan of the sandbox environment and filesystem found no raw
+  token. The same variable is not inherited by a `claude -p` that Claude Code
+  starts from its Bash tool; see
+  [Anthropic OAuth tokens](../claude-code/oauth-tokens.md).
+- **A snap-packaged CLI cannot upload from `/tmp`.** `openshell` installed as a
+  snap (`readlink -f "$(which openshell)"` gives `/usr/bin/snap`) runs with its
+  own private `/tmp`: `openshell sandbox upload <name> /tmp/x/dir /sandbox/source`
+  fails with `local path does not exist: /tmp/x/dir` for a directory that
+  exists. Stage uploads under a non-hidden directory in `$HOME`.
+- **Supervisor activity summaries match a "denied" grep.** The sandbox log
+  carries periodic lines such as
+  `Flushed activity summary to gateway denied_action_count=0 network_activity_count=8`.
+  `grep -i denied` counts them even when nothing was denied; match a nonzero
+  `denied_action_count` or the actual deny entries instead.
+
 ## Sandbox Profiles
 
 `sandbox.sh --profile <name>` controls which credentials, env vars, and network policy a sandbox receives. Profile stored in `manifest.json` so `--refresh` inherits it without re-specifying.
