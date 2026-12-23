@@ -60,13 +60,13 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | Doc | Description |
 |---|---|
 | [Agent SDK Usage Data](claude-code/agent-sdk-usage-data.md) | Extracting cost, token, context, and rate-limit data from the Agent SDK |
-| [Headless Session IDs](claude-code/headless-session-ids.md) | `claude -p --session-id` chooses the id, `--resume` continues it; busy-session behavior, resume from another cwd, kill then resume, `-c` picks newest session in cwd |
+| [Headless Session IDs](claude-code/headless-session-ids.md) | `claude -p --session-id` chooses the id, `--resume` continues it; busy-session behavior, resume from another cwd, kill then resume, `-c` picks newest session in cwd; retries reusing one id fail with "already in use" |
 | [Headless Mid-Turn Messages and Interrupt](claude-code/headless-injection-and-interrupt.md) | stream-json message folding, interrupt control request, spawn latency and cost |
 | [Headless Write Enforcement](claude-code/headless-write-enforcement.md) | `--settings` PreToolUse hooks in bypass mode, Bash hole, allowlist vs denylist |
 | [Hook State Transitions](claude-code/hook-state-transitions.md) | Hook event types, state machines, and configuration |
 | [Model Restrictions](claude-code/model-restrictions.md) | `availableModels` allowlist scope and prefix matching, managed-only `deniedModels`, `enforceAvailableModels` scope conflict, the Default picker row and why no key hides it, precedence chain, gateway discovery `claude`/`anthropic` substring filter, `modelOverrides` key rules |
 | [npm install](claude-code/npm-install.md) | `--ignore-scripts` leaves no native binary; run `install.cjs` explicitly; Containerfile `FROM` takes no trailing comment |
-| [OAuth Tokens](claude-code/oauth-tokens.md) | Anthropic OAuth token taxonomy, endpoint compatibility, error-envelope quirks, `~/.claude.json` auth-file requirement, K8s Secret tmpfs reset |
+| [OAuth Tokens](claude-code/oauth-tokens.md) | Anthropic OAuth token taxonomy, endpoint compatibility, error-envelope quirks, `~/.claude.json` auth-file requirement, K8s Secret tmpfs reset, `claude -p` from a Bash tool or hook not inheriting `CLAUDE_CODE_OAUTH_TOKEN` |
 | [Plugins](claude-code/plugins.md) | Plugin caching behavior, env vars, marketplace mechanics |
 | [Settings Rewrites](claude-code/settings-json-rewrites.md) | What survives a `settings.json` rewrite: top-level unknown keys yes, nested hook/rule keys no, command strings and their shell comments yes |
 | [OTEL Native Telemetry](claude-code/otel-native-telemetry.md) | Native OTEL event types, labels, query_source taxonomy, session state derivation signals |
@@ -110,7 +110,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 
 | Doc | Description |
 |---|---|
-| [OpenShell](containers/openshell.md) | Proxy architecture (HTTP/1.1 CONNECT, no gRPC), host.containers.internal resolution, TLS fingerprint impersonation surviving the CONNECT tunnel, Xvfb extracted via apt failing on xkbcomp path |
+| [OpenShell](containers/openshell.md) | Proxy architecture (HTTP/1.1 CONNECT, no gRPC), host.containers.internal resolution, TLS fingerprint impersonation surviving the CONNECT tunnel, Xvfb extracted via apt failing on xkbcomp path; provider credential placeholder, snap CLI private `/tmp` breaking uploads |
 | [Codex Nested Sandbox Under OpenShell](containers/openshell-codex-nested-sandbox.md) | Nested Codex read-only Bubblewrap fails under OpenShell process policy; use `danger-full-access` inside the outer sandbox and report launch failures |
 | [Podman Rootless Networking](containers/podman-rootless-networking.md) | Pasta TAP vs interface-copy mode, rootless-netns debugging, bridge data path, pasta version regressions |
 | [Terminal Multiplexers in Sandboxes](containers/terminal-multiplexers-in-sandboxes.md) | screen/tmux/dtach inside Landlock-enforced sandboxes: `/dev/pts` PTY fix, terminal emulation vs Claude Code TUI, dtach raw passthrough as working solution |

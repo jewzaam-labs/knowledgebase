@@ -35,6 +35,13 @@ repeated; evidence level noted per item).
   once the transcript exists exits 1 with
   `Error: Session ID <uuid> is already in use.`, even though the first process
   has ended. The error therefore means "transcript exists", not "process alive".
+- A retry loop that reuses one `--session-id` therefore fails on every retry
+  after the first attempt got far enough to create the transcript, whatever
+  made the first attempt fail. Seen 2026-12-23 in a review pipeline that
+  retries each agent twice with a fixed id: a "Not logged in" failure on
+  attempt 1 showed up as `Session ID <uuid> is already in use` on attempts 2
+  and 3, hiding the real error. Generate a new id per attempt, or `--resume`
+  after the first one.
 - `--resume <uuid>` after that works, and the resumed session remembered the
   earlier turn (it answered a code word given in the first turn). The pattern is
   `--session-id` once, `--resume` afterwards.
