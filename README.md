@@ -101,6 +101,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Mermaid Rendering](common/mermaid-rendering.md) | Node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting |
 | [GitHub Projects v2 and gh](common/github-projects-v2-and-gh.md) | Polling cost, single-select option replacement, view API limits, `since` filters, rate limits, `gh` quoting on PowerShell 5.1, `--attach`, submitted reviews clearing review requests |
 | [PowerShell 5.1 Traps](common/powershell-5-1-traps.md) | `ConvertFrom-Json` array unrolling, case-insensitive variables, ANSI source, `Set-Content` BOM |
+| [SQLite foreign_keys PRAGMA](common/sqlite-foreign-keys-pragma.md) | `PRAGMA foreign_keys` silently ignored inside a transaction; table rebuild order |
 | [GNU tar mtime Handling](common/tar-mtime.md) | Default format stores whole-second mtimes (extraction truncates nanoseconds), `--newer` tests mtime or ctime while `--newer-mtime` tests mtime only, filtering without traversal effect, consequences for mtime-based delta transfers |
 | [Windows 11 and PowerShell 5.1](common/windows-11-and-powershell-5-1.md) | Windows 11 Home gaps, `conhost --headless`, whisper.cpp on Windows, PowerShell 5.1 traps, slow `Get-CimInstance` under load |
 | [VS Code / GNOME Window Calls](common/vscode-gnome-window-calls.md) | `wm_class` is `com.microsoft.VSCode` not `code`; shared pid across windows makes terminal-tab attribution unobservable; `List` response shape, null-title guard, title-to-workspace extraction; `gdbus` vs `psutil.children(recursive=True)` call cost |
@@ -145,7 +146,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Plate Solving](astro/plate-solving.md) | ASTAP CLI and databases, astrometry.net under Cygwin, tetra3rs thresholds, scale hypotheses for processed jpgs |
 | [Object Lookup Services](astro/object-lookup-services.md) | SIMBAD mirror and TAP quirks, CDS Sesame, closed AstroBin API |
 | [NINA Target Scheduler](astro/nina-target-scheduler.md) | Target Scheduler plugin: which filter is taken first, exposure template fields, checking external database edits with the plugin's own API and planner |
-| [NINA Planetarium Integration](astro/nina-planetarium-integration.md) | Stellarium coordinate transfer in NINA 3.2: HTTP endpoints, fields, failure case, one-way, closed enum |
+| [NINA Planetarium Integration](astro/nina-planetarium-integration.md) | Stellarium coordinate transfer in NINA 3.2: HTTP endpoints, fields, failure case, one-way, closed enum, rotation reset, `Host` header allow-list |
 | [NINA Sequence Files](astro/nina-sequence-files.md) | Generating and checking NINA 3.2 sequence JSON with NINA's own classes, instruction types, file pattern tokens, UI automation limits |
 | [PixInsight XISF astrometric solution](astro/pixinsight-xisf-astrometric-solution.md) | WBPP/ImageSolver solution stored as XISF properties, header layout, Float32 pixel data, master-to-jpg rotation matching |
 
@@ -157,6 +158,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Argo CD Sync Drift](kubernetes/argocd-sync-drift.md) | Four causes of perpetual OutOfSync: ignoreDifferences group stripping, kubeseal timestamp drift, Synced-vs-unchanged distinction, Grafana datasource UID preservation |
 | [cert-manager Cluster CA](kubernetes/cert-manager-cluster-ca.md) | One cluster-scoped CA for several namespaces; namespaced Issuer limits; CA key rotation policy; tenant edit rights vs privileged certificates |
 | [HTTPS for Tailnet-Only Hosts](kubernetes/cert-manager-dns01-private-hosts.md) | DNS-01 provider limits (Namecheap API/DDNS, Cloudflare Free subdomain zones), Cloudflare token scopes, `.dev` HSTS, Secret-mount ordering, Google OAuth client and consent facts |
+| [Cloudflare Tunnel](kubernetes/cloudflare-tunnel.md) | Remotely managed tunnel setup, `TUNNEL_TOKEN` connector, published routes, CNAME target, UID 65532, `/ready` |
 | [ConfigMap Reload](kubernetes/configmap-reload.md) | Why kubelet doesn't restart on CM/Secret content change; Reloader direct-mount gotcha |
 | [GitOps Polling vs Webhooks](kubernetes/gitops-polling-vs-webhooks.md) | Argo CD default 3-min poll latency; webhook setup |
 | [GUI Desktop Containers](kubernetes/gui-desktop-containers.md) | Rootless VNC/noVNC image compatibility under PSA restricted; reading an entrypoint's `id -u` branch to tell whether a root-`USER` image runs rootless; PixInsight installer-skip and package gaps |
@@ -164,7 +166,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Image Tag Immutability](kubernetes/image-tag-immutability.md) | Tags are build identifiers; kubelet `IfNotPresent` cache behavior |
 | [Job Sync Hooks](kubernetes/job-sync-hooks.md) | Jobs are immutable; Argo CD sync hooks for delete-and-recreate |
 | [kubectl run Entrypoints](kubernetes/kubectl-run-entrypoints.md) | Match `kubectl run -- <args>` to image's ENTRYPOINT shape |
-| [Longhorn Volume Behavior](kubernetes/longhorn-volume-behavior.md) | Thin provisioning vs scheduling reservation; failure symptoms when nominal budget exhausted; Helm hot-update limitation; space reclamation via Trim Filesystem vs in-pod fstrim; ad-hoc Backup admission webhook EOF on 1.11.x |
+| [Longhorn Volume Behavior](kubernetes/longhorn-volume-behavior.md) | Thin provisioning vs scheduling reservation; failure symptoms when nominal budget exhausted; Helm hot-update limitation; space reclamation via Trim Filesystem vs in-pod fstrim; ad-hoc Backup admission webhook EOF on 1.11.x; RWO PVC on two same-node pods, zero-downtime rolling update |
 | [OpenShell Helm Chart](kubernetes/openshell-helm-chart.md) | chart named `helm-chart` so `nameOverride` decides resource names; `fullnameOverride` renames resources but NOT selector labels (StatefulSet rename hazard); `lookup`-based credential KEK regenerates under `helm template`/Argo; agent-sandbox preflight `fail`; silently-ignored `service.annotations`; manylinux_2_39-only wheels; no CLI/gateway version negotiation |
 | [Tailscale Kubernetes Operator](kubernetes/tailscale-operator.md) | ClusterIP Service exposure, port=tailnet-port mapping, port 443 for portless URLs, L4 TCP passthrough (no TLS termination) |
 | [PodSecurity Restricted Pod](kubernetes/podsecurity-restricted-pod.md) | Admission-rejection wall-of-text format and why it surfaces only at admission |
@@ -209,6 +211,8 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 
 | Doc | Description |
 |---|---|
+| [Ad Blocker Class Names](web/ad-blocker-class-names.md) | EasyList hides `ad-` prefixed classes; dialogs render empty only with an ad blocker |
+| [Aladin Lite Image Layers](web/aladin-lite-image-layers.md) | JPEG or PNG only; PNG alpha blends over lower layers |
 | [file:// Navigation](web/file-url-navigation.md) | http(s) pages cannot navigate to `file://` or UNC links |
 | [MediaRecorder Formats](web/mediarecorder-formats.md) | No common recording format across browsers; probe and sniff |
 
