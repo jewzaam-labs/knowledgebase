@@ -155,6 +155,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 |---|---|
 | [ApplicationSet Safety](kubernetes/applicationset-safety.md) | Argo CD cascade-delete behavior, Go template missing-key semantics |
 | [Argo CD Sync Drift](kubernetes/argocd-sync-drift.md) | Four causes of perpetual OutOfSync: ignoreDifferences group stripping, kubeseal timestamp drift, Synced-vs-unchanged distinction, Grafana datasource UID preservation |
+| [HTTPS for Tailnet-Only Hosts](kubernetes/cert-manager-dns01-private-hosts.md) | DNS-01 provider limits (Namecheap API/DDNS, Cloudflare Free subdomain zones), Cloudflare token scopes, `.dev` HSTS, Secret-mount ordering, Google OAuth client and consent facts |
 | [ConfigMap Reload](kubernetes/configmap-reload.md) | Why kubelet doesn't restart on CM/Secret content change; Reloader direct-mount gotcha |
 | [GitOps Polling vs Webhooks](kubernetes/gitops-polling-vs-webhooks.md) | Argo CD default 3-min poll latency; webhook setup |
 | [GUI Desktop Containers](kubernetes/gui-desktop-containers.md) | Rootless VNC/noVNC image compatibility under PSA restricted; reading an entrypoint's `id -u` branch to tell whether a root-`USER` image runs rootless; PixInsight installer-skip and package gaps |
