@@ -66,11 +66,9 @@ When adding a new knowledgebase doc:
 - [claude-code/agent-sdk-usage-data.md](claude-code/agent-sdk-usage-data.md) — extracting cost, token, context, and rate-limit data from the Agent SDK
 - [claude-code/headless-stream-json-sessions.md](claude-code/headless-stream-json-sessions.md) — `claude -p` stream-json persistent session (one process, many messages, mid-turn folding), context size from the last API call, AskUserQuestion via `--permission-prompt-tool stdio`, `--session-id` vs `--resume` errors, `claude -p` exit 0 on failed work, background Bash waits, plugin MCP servers and `--strict-mcp-config`, variadic `--channels`, what bypass mode still prompts for, usage-limit windows and status line fields, sub-agent model resolution order
 - [claude-code/hook-state-transitions.md](claude-code/hook-state-transitions.md) — hook event types, state machines, configuration, `Stop` vs `StopFailure`, fail-open on unstartable hooks
-- [claude-code/headless-session-ids.md](claude-code/headless-session-ids.md) — `claude -p --session-id` chooses the id, `--resume` continues it
 - [claude-code/headless-session-ids.md](claude-code/headless-session-ids.md) — `claude -p --session-id` chooses the id, `--resume` continues it; second process on a busy id, resume from another cwd or worktree, kill mid-turn then resume, retries reusing one id failing with "already in use"
 - [claude-code/headless-injection-and-interrupt.md](claude-code/headless-injection-and-interrupt.md) — stream-json mid-turn message folding (reaction only between steps, sub-agent not cancelled), the interrupt control request (~120 ms, process survives, interrupt before the first tool loses the turn), spawn-to-init latency and haiku cost per run
 - [claude-code/headless-write-enforcement.md](claude-code/headless-write-enforcement.md) — `--settings` PreToolUse hooks in headless bypass mode, exit 2 vs JSON deny, Edit/Write matcher not covering Bash, Bash denylist bypass vs allowlist, `--disallowedTools`, untested areas
-- [claude-code/hook-state-transitions.md](claude-code/hook-state-transitions.md) — hook event types, state machines, configuration
 - [claude-code/model-restrictions.md](claude-code/model-restrictions.md) — `availableModels` allowlist scope and entry matching, managed-only `deniedModels`, `enforceAvailableModels` scope conflict, the Default picker row, precedence chain, gateway discovery `claude`/`anthropic` substring filter, `modelOverrides` key rules
 - [claude-code/npm-install.md](claude-code/npm-install.md) — `npm install --ignore-scripts` of the Claude Code package leaves no native binary; run its `install.cjs` explicitly; Containerfile `FROM` takes no trailing comment
 - [claude-code/oauth-tokens.md](claude-code/oauth-tokens.md) — Anthropic OAuth token taxonomy, endpoint compatibility, error-envelope quirks, `~/.claude.json` auth-file requirement, K8s Secret tmpfs reset, `claude -p` from a Bash tool or hook not inheriting `CLAUDE_CODE_OAUTH_TOKEN`
@@ -100,6 +98,9 @@ When adding a new knowledgebase doc:
 ## Containers
 
 - [containers/openshell-codex-nested-sandbox.md](containers/openshell-codex-nested-sandbox.md) — OpenShell blocks the nested user namespace required by Codex read-only Bubblewrap; use `danger-full-access` inside the outer sandbox and surface launch failures instead of empty results
+- [containers/openshell.md](containers/openshell.md) — OpenShell proxy architecture (HTTP/1.1 CONNECT, no gRPC), proxy chaining limits, host.containers.internal resolution, TLS fingerprint impersonation surviving the CONNECT tunnel opaquely, opt-in fetch-service for hosts outside policy, `/sandbox/.env` OTEL_RESOURCE_ATTRIBUTES leaking into tests, narrower git commit.gpgsign override, Xvfb extracted via apt failing on xkbcomp path, `sandbox exec` buffering stdin until EOF (deadlocking rsync-over-exec), provider credential placeholder, snap CLI private `/tmp` breaking uploads, "denied" grep matching zero-count summaries
+- [containers/podman-rootless-networking.md](containers/podman-rootless-networking.md) — pasta TAP vs interface-copy mode, rootless-netns debugging, bridge data path, pasta version regressions
+- [containers/terminal-multiplexers-in-sandboxes.md](containers/terminal-multiplexers-in-sandboxes.md) — screen/tmux/dtach inside Landlock-enforced sandboxes: `/dev/pts` PTY fix, terminal emulation vs Claude Code TUI, dtach raw passthrough as working solution
 
 ## Common
 
@@ -122,16 +123,12 @@ When adding a new knowledgebase doc:
 
 Standards counterpart: [standards/common/documentation-diagrams.md](https://github.com/jewzaam/standards/blob/main/common/documentation-diagrams.md) — prescriptive rules for diagram structure
 
-## Containers
-
-- [containers/openshell.md](containers/openshell.md) — OpenShell proxy architecture (HTTP/1.1 CONNECT, no gRPC), proxy chaining limits, host.containers.internal resolution, TLS fingerprint impersonation surviving the CONNECT tunnel opaquely, opt-in fetch-service for hosts outside policy, `/sandbox/.env` OTEL_RESOURCE_ATTRIBUTES leaking into tests, narrower git commit.gpgsign override, Xvfb extracted via apt failing on xkbcomp path, `sandbox exec` buffering stdin until EOF (deadlocking rsync-over-exec), provider credential placeholder, snap CLI private `/tmp` breaking uploads, "denied" grep matching zero-count summaries
-- [containers/podman-rootless-networking.md](containers/podman-rootless-networking.md) — pasta TAP vs interface-copy mode, rootless-netns debugging, bridge data path, pasta version regressions
-- [containers/terminal-multiplexers-in-sandboxes.md](containers/terminal-multiplexers-in-sandboxes.md) — screen/tmux/dtach inside Landlock-enforced sandboxes: `/dev/pts` PTY fix, terminal emulation vs Claude Code TUI, dtach raw passthrough as working solution
-
 ## Discord
 
 - [discord/bot-rest-api.md](discord/bot-rest-api.md) — message send and reaction endpoints, required headers and limits, permission bits (summing to the invite value), invite URL, Message Content intent and application flags, poll limits, voice message flag and format, upload size limits
 - [discord/developer-portal-and-client.md](discord/developer-portal-and-client.md) — private application needs Install Link set to None, Developer Mode location, Copy User ID in the Windows app
+- [discord/threads.md](discord/threads.md) — docs-sourced thread facts: auto-unarchive on message unless locked, permissions for posting/un-archiving, `auto_archive_duration` values, name length, unstated rename/creation limits, deletion
+- [discord/thread-titles.md](discord/thread-titles.md) — card thread titles carry only `#NN [State] title` and are renamed only on board status change (channel-rename limits); attention is a bell reaction on the thread starter, reconciled after restart
 
 ## .NET
 
@@ -169,11 +166,6 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 - [kubernetes/podsecurity-restricted-pod.md](kubernetes/podsecurity-restricted-pod.md) — admission-rejection wall-of-text format and why it surfaces only at admission
 - [kubernetes/resource-limits.md](kubernetes/resource-limits.md) — CFS bandwidth controller throttling mechanics; why CPU limits hurt
 
-## Discord
-
-- [discord/threads.md](discord/threads.md) — docs-sourced thread facts: auto-unarchive on message unless locked, permissions for posting/un-archiving, `auto_archive_duration` values, name length, unstated rename/creation limits, deletion
-- [discord/thread-titles.md](discord/thread-titles.md) — card thread titles carry only `#NN [State] title` and are renamed only on board status change (channel-rename limits); attention is a bell reaction on the thread starter, reconciled after restart
-
 ## Observability
 
 - [observability/readiness-probes.md](observability/readiness-probes.md) — why mission-capability vs dependency split matters (ServiceMonitor scrape gaps)
@@ -186,8 +178,11 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 - [python/web-frameworks.md](python/web-frameworks.md) — FastAPI/uvicorn HTTPS with self-signed certs (browser acceptance requirement, curl -k flag, dev vs production TLS); uvicorn behind a reverse proxy (`FORWARDED_ALLOW_IPS` default is loopback only, so `request.client.host` is the ingress pod and `request.url.scheme` is `http`)
 - [python/pillow.md](python/pillow.md) — Pillow decompression-bomb guard: process-global `MAX_IMAGE_PIXELS`, warning above the limit and error above twice it, order-dependent behavior of bare `Image.open`
 - [python/faster-whisper-av.md](python/faster-whisper-av.md) — `faster-whisper` 1.2.1 fails with `av` 19 (`open() got an unexpected keyword argument 'metadata_errors'`; its metadata only says `av>=11`); `av` 16.1/17.1/18.1.1 accept the keyword; cap `av<19`
-- [3d-printing/openscad-mesh-gotchas.md](3d-printing/openscad-mesh-gotchas.md) — OpenSCAD STL artifacts (touching faces, thin overlaps, vertices on cut planes, mismatched facets), `$fn` not inherited through `use`, `offset()` segments, parse limits, Git Bash path traps for `openscad.exe` and Python, STL checking without a slicer, model sites that block plain fetches
 - [python/ddgs-metasearch.md](python/ddgs-metasearch.md) — `ddgs` is a nine-backend metasearch layer not a DuckDuckGo client; `ENGINES` registry; silent fallback on unknown backend names; per-call vs cross-call result diversity; wikipedia/grokipedia as lookups not indexes; yahoo backend is Bing-powered; backend availability volatility; TLS fingerprint as the anti-bot discriminator
+
+## 3D printing
+
+- [3d-printing/openscad-mesh-gotchas.md](3d-printing/openscad-mesh-gotchas.md) — OpenSCAD STL artifacts (touching faces, thin overlaps, vertices on cut planes, mismatched facets), `$fn` not inherited through `use`, `offset()` segments, parse limits, Git Bash path traps for `openscad.exe` and Python, STL checking without a slicer, model sites that block plain fetches
 
 ## Node.js
 
