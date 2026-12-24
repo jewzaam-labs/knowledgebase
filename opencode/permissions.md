@@ -161,7 +161,7 @@ The permissions table states this only for `read`. Verified empirically for
 `edit`: a rule `edit tests/*` matched an in-project edit and the write applied.
 `edit` behaves the same as `read` here.
 
-Since relative paths never begin with `/`, the pair
+Since in-project paths are relative and never begin with `/`, the pair
 
 ```jsonc
 [
@@ -170,10 +170,12 @@ Since relative paths never begin with `/`, the pair
 ]
 ```
 
-scopes edits to the project while still catching every external directory —
-including directories approved later, whose canonical absolute paths also start
-with `/`. This is the ordering-safe alternative to relying on
-`external_directory` alone.
+catches POSIX-absolute external resources, including directories approved
+later, whose canonical absolute paths also start with `/`. It is **not** a safe
+project boundary on Windows: a resource that does not start with `/` (a drive
+path such as `C:/...`, a UNC path, or one sent relative) matches `edit *` and is
+auto-allowed. See [The blanket-edit-allow trap](#the-blanket-edit-allow-trap)
+for why.
 
 Note the interaction with a broad `external_directory * allow`: the boundary
 check passes silently, but the `edit /*` rule still fires on the absolute path,

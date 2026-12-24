@@ -147,11 +147,13 @@ both.
 
 ### Residual: stripping scalar bounds
 
-Once composition is converted to a union, the only unsupported keywords left
-to strip are scalar bounds — `minLength`, `maxLength`, `minProperties`, and
-the rest of the "explicitly not supported" list above that isn't a
-composition keyword. Dropping one of those costs only up-front enforcement
-of a bound. Keep the unmodified source schema and re-validate the agent's
+Once composition is converted to a union, two kinds of unsupported keyword
+remain from the "explicitly not supported" list above. Scalar bounds
+(`minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`)
+may be stripped: dropping one costs only up-front enforcement of a bound.
+Keywords whose value is a subschema (`patternProperties`, `propertyNames`,
+`contains`, the `unevaluated*` keywords) must not be stripped; the adapter
+rejects them, as described below. Keep the unmodified source schema and re-validate the agent's
 result against it locally, with retries — the constraint then holds after
 generation instead of during it.
 

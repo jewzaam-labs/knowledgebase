@@ -102,7 +102,9 @@ Practical options when space reclamation is needed:
 
 1. **Longhorn Trim Filesystem action** — no workload-pod privilege needed.
 2. **Delete and recreate the PVC** — a deleted Longhorn volume frees all blocks
-   cleanly; no trim necessary.
+   cleanly; no trim necessary. **Destructive: the volume's data is lost.** Take
+   and verify a backup first, and use this only for volumes whose data is
+   disposable.
 
 ## Backup admission webhook intermittently returns EOF on 1.11.x
 
