@@ -52,6 +52,13 @@ Install dependencies once, reinstall only when manifest changes:
 }
 ```
 
+This runs a bare `npm install` unattended at every session start, so a
+compromised or typosquatted dependency executes its install scripts there.
+Prefer `--ignore-scripts` (and, with a committed `package-lock.json` copied
+next to `package.json`, `npm ci` instead of `npm install`). A package that
+needs its install script, such as one that fetches a native binary, then needs
+an explicit step: see [npm-install.md](npm-install.md).
+
 ## Marketplace plugin sources
 
 A marketplace is a git repo with `.claude-plugin/marketplace.json` listing

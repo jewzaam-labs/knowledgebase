@@ -94,17 +94,26 @@ Hooks receive JSON on stdin with fields including:
 Exit codes:
 
 - `0` — proceed (allow)
-- `2` — block (PreToolUse only)
+- `2` — block; what it does depends on the event. PreToolUse blocks the tool call, but UserPromptSubmit, Stop, SubagentStop, PreCompact and others also act on it, while PostToolUse only shows stderr to Claude (the tool already ran). Per-event table: [Hooks reference, Exit code 2 behavior per event](https://code.claude.com/docs/en/hooks)
 - Other — allow, but stderr is logged
 
-Optional structured JSON output:
+Optional structured JSON output (exit 0, one JSON object on stdout). For
+PreToolUse the decision goes in a nested `hookSpecificOutput` object, as in the
+official hooks reference and the deny observed in
+[headless-write-enforcement.md](headless-write-enforcement.md):
 ```json
 {
-  "permissionDecision": "allow|deny|ask",
-  "updatedInput": {},
-  "additionalContext": "string"
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "allow|deny|ask",
+    "permissionDecisionReason": "string"
+  }
 }
 ```
+Other fields such as `updatedInput` and `additionalContext` are event-specific;
+see the hooks reference for where each one goes. A hook that exits 0 with JSON
+that cannot be parsed or fails schema validation is a non-blocking error: the
+action goes ahead, so a malformed deny is effectively an allow.
 
 ## Hook Configuration Structure
 
