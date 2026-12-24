@@ -30,10 +30,11 @@ the affected Application(s) immediately.
 3. Content type: `application/json`
 4. Events: "Just the push event"
 5. Optional shared secret stored in the `argocd-secret` Secret under the
-   `webhook.github.secret` key. Skip the shared secret for single-tenant
-   homelab deployments where Argo CD is not internet-exposed; require it
-   anywhere the webhook endpoint is reachable from outside the trust
-   boundary.
+   `webhook.github.secret` key. Require it whenever the sender is outside
+   your network: a webhook from github.com (or gitlab.com) can only be
+   delivered to an endpoint reachable from the internet (public ingress or a
+   tunnel), which is by definition outside the trust boundary. Skipping it is
+   only reasonable for a git host on the same private network as Argo CD.
 
 GitLab, Bitbucket, Gitea, and Azure DevOps follow the same pattern — see
 the Argo CD docs for the per-host payload URL and corresponding

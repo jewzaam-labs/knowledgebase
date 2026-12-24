@@ -110,8 +110,10 @@ disable.
 Not possible offline. `codex doctor` does not print it and `codex debug models`
 shows the catalog's `null`, not the effective value. It surfaces in native
 telemetry on a live turn as `auto_compact_scope_limit`,
-`auto_compact_scope_tokens`, and `auto_compact_limit_scope` — see
-[otel-native-telemetry.md](otel-native-telemetry.md).
+`auto_compact_scope_tokens`, and `auto_compact_limit_scope`. These field names
+are recorded here only; [otel-native-telemetry.md](otel-native-telemetry.md)
+covers Codex native telemetry in general but does not document them, and they
+were not re-checked against a live turn when this was reviewed.
 
 ## Related keys
 
