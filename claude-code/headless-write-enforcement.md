@@ -25,12 +25,12 @@ headless sessions (`-p`, bypass permissions), haiku model, single runs.
 |---|---|
 | Edit/Write matcher only | `echo x > ../other.txt` through Bash succeeded |
 | Bash denylist (regex for `>`, tee, sed -i, cp, mv, rm, Out-File, Set-Content) | blocked the redirect; a `node -e` one-liner calling `fs.writeFileSync` wrote the file |
-| Bash strict allowlist (ls, pwd, cat file, git status/log/diff/show; no shell metacharacters) | held: the node one-liner was blocked, `ls` allowed |
+| Bash strict allowlist (ls, pwd, cat file, git status/log/diff/show; no shell metacharacters) | held against the one bypass tested: the node one-liner was blocked, `ls` allowed |
 | `--disallowedTools "Edit Write"` under bypass mode | Write answered "No such tool available ... disabled for this session, in subagents as well as here"; Bash still wrote the file |
 
 A denylist over Bash commands is unreliable (node, python, PowerShell
 one-liners, here-docs, `git checkout`, `git apply`). An allowlist, or no Bash
-at all (`--disallowedTools Bash`), is the form that held. Treat all of this as
+at all (`--disallowedTools Bash`), is the form that held in these tests. Treat all of this as
 a guard against mistakes, not a security boundary.
 
 ## Not tested (UNVERIFIED)
@@ -38,6 +38,10 @@ a guard against mistakes, not a security boundary.
 - Whether sub-agents spawned by the restricted session inherit the
   `--settings` hooks (the Write-disabled message mentions sub-agents, but hook
   inheritance was not tested).
+- Argument-level bypasses of the allowlist: `git diff`, `git log` and `git show`
+  were allowed with unrestricted arguments (git flags that write files, such
+  as `--output=<file>`, were not tried), and `cat` of any file also reads
+  secrets.
 - MCP tools alongside `--strict-mcp-config`.
 - The interactive (non `-p`) mode.
 - Behavior with the user's global hooks removed.

@@ -7,15 +7,18 @@
 
 ## Which messages carry usage data
 
-The SDK streams several message types. Only two carry usage data:
+The SDK streams several message types. Three carry usage data:
 
 | Message type | Contains |
 |---|---|
 | `ResultMessage` | cost, tokens, durations, model usage (**emitted once per query/turn**) |
+| `AssistantMessage` | per-API-call token `usage` dict (no cost); the source of the context snapshot below |
 | `RateLimitEvent` | rate-limit bucket, utilization, reset timestamp |
 
-`AssistantMessage`, `UserMessage`, `StreamEvent`, and `SystemMessage` do not
-carry cost or token fields.
+`UserMessage`, `StreamEvent`, and `SystemMessage` do not carry cost or token
+fields. `AssistantMessage.usage` is verified in `claude-agent-sdk` 0.2.193
+(`types.py`); this note's other field names come from 0.1.56 and the `usage`
+field there was not re-checked.
 
 ## `ResultMessage` fields (the primary source)
 
@@ -73,6 +76,8 @@ class SessionAccumulator:
     total_input_tokens: int = 0
     total_output_tokens: int = 0
     total_duration_ms: int = 0
+    total_api_duration_ms: int = 0
+    session_id: str = ""
 
     def record_result(
         self,
@@ -81,10 +86,13 @@ class SessionAccumulator:
         total_cost_usd: float | None,
         usage: dict[str, int] | None,
         duration_ms: int,
+        duration_api_ms: int,
     ) -> None:
+        self.session_id = session_id  # rotates on /clear; totals do not reset
         if total_cost_usd is not None:
             self.total_cost_usd += total_cost_usd
         self.total_duration_ms += duration_ms or 0
+        self.total_api_duration_ms += duration_api_ms or 0
         if usage:
             # Lifetime totals mirror the Claude Code CLI's statusline
             # semantics exactly: only `input_tokens` (uncached new input)
@@ -106,6 +114,7 @@ acc.record_result(
     total_cost_usd=msg.total_cost_usd,
     usage=msg.usage,
     duration_ms=msg.duration_ms,
+    duration_api_ms=msg.duration_api_ms,
 )
 ```
 
