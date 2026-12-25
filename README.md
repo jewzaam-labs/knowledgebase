@@ -41,6 +41,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 
 | Doc | Description |
 |---|---|
+| [Pegasus FocusCube v2](astrophotography/pegasus-focuscube-v2.md) | Published enclosure, shaft, gearing and bracket drawing figures; the hole and shaft positions that are not published; pulling images out of vendor PDFs without poppler |
 | [PixInsight headless automation](astrophotography/pixinsight-headless-automation.md) | Running PixInsight 1.9.6 scripts without the GUI: command-line flags, settings slots, PJSR gotchas, loading the Canon Banding Reduction engine, RC-Astro BlurX/NoiseX/StarX timings and parameters, PixelMath symbols, MMT layers, stars-layer behaviour, UI Automation and DPI traps |
 
 ## [Build and CI/CD](build/)
