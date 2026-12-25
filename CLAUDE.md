@@ -50,6 +50,7 @@ When adding a new knowledgebase doc:
 ## Astrophotography
 
 - [astrophotography/pixinsight-headless-automation.md](astrophotography/pixinsight-headless-automation.md) — PixInsight 1.9.6 headless runs: `--automation-mode --run` flags and settings slots, silent-failure traps in PJSR scripts, `#define` macros vs `eval`, loading the Canon Banding Reduction engine without its dialog, RC-Astro BlurX/NoiseX/StarX parameters and CPU timings, PixelMath `symbols`, MMT layer array, near-zero stars layers, GUI automation on scaled displays
+- [astrophotography/pegasus-focuscube-v2.md](astrophotography/pegasus-focuscube-v2.md) — FocusCube v2 published geometry (56 x 63 x 39 mm, 5 mm shaft, step counts, bracket drawing sizes), the cube hole and shaft positions Pegasus does not publish, extracting images from vendor PDFs without poppler
 
 ## Build and CI/CD
 
