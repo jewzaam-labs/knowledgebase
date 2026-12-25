@@ -42,3 +42,7 @@ load. Treat a timeout as "unknown", not "process gone".
 - Git Bash rewrites command-line arguments that look like POSIX paths before a native Windows program sees them. `openssl req -subj "/CN=host"` arrives as `C:/Program Files/Git/CN=host`, and openssl fails with "subject name is expected to be in the format /type0=value0...". Set `MSYS_NO_PATHCONV=1` and `MSYS2_ARG_CONV_EXCL='*'` in the script (harmless on Linux) or write `//CN=host`.
 - `curl.exe` shipped with Windows uses Schannel: `--cacert` with a private CA can still fail with exit 60. Verify such certificates with openssl (`openssl s_client -CAfile ...`) or Node `https.get({ ca })` instead.
 - Python on Windows writing files in text mode produces CRLF line endings, which fail prettier's check in repos that expect LF; open with `newline='\n'` or re-run the formatter.
+
+## Commit helpers that stage tracked files only
+
+A commit tool that stages with `git add $(git status --short | grep -v '^??')` silently leaves new (untracked) files out of the commit; observed as a module imported by the PR missing from it. Stage new files by explicit path.

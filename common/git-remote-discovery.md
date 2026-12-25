@@ -20,3 +20,10 @@ the author and breaks silently for everyone else. "Breaks silently" because
 the wrong remote may still exist; the command succeeds against the wrong
 target and the script keeps going. There is no error to surface, no exit code
 to check — the bug shows up later as "wrong branch on the wrong server".
+
+## Clone made with `git init` + `git fetch` has no `origin/HEAD`
+
+Such a clone never gets `refs/remotes/origin/HEAD`. Tools that ask git for the
+default branch fail with `ref refs/remotes/origin/HEAD is not a symbolic ref`.
+After fetching the base branch run
+`git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/<base>`.

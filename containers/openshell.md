@@ -329,3 +329,8 @@ Personal profile also strips Jira and Prometheus/Loki sections from the sandbox 
 ## Gateway Dev Script Config Override
 
 `tasks/scripts/gateway.sh` in the OpenShell repo writes `ttl_secs = 3600` into the generated `gateway.toml` on every `mise run gateway`. Commit `e4bcfdfa` changed the compiled code default in `defaults.rs` from 3600 to 0 (no expiry) for local single-player gateways, but the script hardcodes the old value. The fix at the code level never takes effect because the script-generated config overrides it. Fix: change `ttl_secs = 3600` to `ttl_secs = 0` in `tasks/scripts/gateway.sh` line 330.
+
+## CLI v0.1.13: `gateway add --local` and `sandbox upload`
+
+- `openshell gateway add <url> --local --name <n>` first tries to import a bundle from `OPENSHELL_LOCAL_TLS_DIR` (default under `~/.local/state/openshell/tls`); otherwise it requires the client certificate already at `$XDG_CONFIG_HOME/openshell/gateways/<n>/mtls/{ca.crt,tls.crt,tls.key}`. Copy the certs there first and point `OPENSHELL_LOCAL_TLS_DIR` at a missing directory.
+- `openshell sandbox upload` shells out to `ssh`; an image without `openssh-client` fails with `upload SSH transport failed: No such file or directory`.
