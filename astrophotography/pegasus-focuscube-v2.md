@@ -6,7 +6,7 @@ FocusCube v2 is discontinued (replaced by FocusCube3, which has different dimens
 
 - Enclosure: 56 x 63 x 39 mm. Weight 280 g on the product page, 300 g in the manual.
 - Motor shaft: 5 mm. Couplers supplied for 4 to 8 mm focuser shafts.
-- Gearing: 7.5 degree stepper behind a 1:120 gearbox, 0.06255 degrees per full step at the output, 5755 steps per output revolution; the firmware drives half steps, so 11,510 counted steps per revolution.
+- Gearing: the manual gives a 7.5 degree stepper behind a "7.5 / 120" gearbox, 0.06255 degrees per step and 5755 steps per output revolution (5755 x 2 = 11,510 half steps). The nominal 7.5 / 120 would give exactly 0.0625 degrees and 5760 steps; the manual's figures imply an effective ratio of about 119.9 (360 / 5755 = 0.06255). Use the manual's 5755 for step maths; the 5 step gap is the manual's own, not an error here.
 - Mounting: four M3x6 screws attach the enclosure to the supplied L-bracket (the screws are sold with the bracket; the installation guide says to use a 2.5 mm hex key on them).
 - Cable face (opposite the shaft face): USB type B, RJ45 EXT port, 2.1 mm centre-positive DC jack, four corner screws visible on that face.
 - Shaft face: the shaft is not in the centre of the face (product photos show it off-centre).
