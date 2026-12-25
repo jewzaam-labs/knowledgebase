@@ -72,3 +72,32 @@ behind a controller that handles delete-and-recreate.
   immutability does not apply.
 - Single-tenant test clusters where manual `kubectl delete job` between
   applies is an acceptable cost.
+
+## Hook-only Applications never sync
+
+Observed on a k3s cluster running an Argo CD app-of-apps: an Application whose
+only resources are hooks (`Sync`/`PreSync`) has nothing to diff, so it is
+permanently Synced and Healthy, automated sync never starts, and the hook Job
+never runs. Fix: make the Job a normal (non-hook) resource with
+`argocd.argoproj.io/sync-options: Force=true,Replace=true`, so Argo CD
+recreates it when its spec changes. Do not set `ttlSecondsAfterFinished`: the
+vanished Job reads as drift. Per the Argo CD sync-options docs, `Force` needs
+`Replace=true`; with `ServerSideApply` `Force` alone is ignored.
+
+## Keep the Job out of the Deployment's Application
+
+A `Sync` hook Job in the same Application as a Deployment makes the whole sync
+wait on the Job. If the Job cannot finish, the sync fails and the retry keeps
+the failed sync's revision, so a new commit or image digest is never applied
+while the old Deployment crash-loops. Put the Job in its own Application. With
+no hooks and no waves a sync counts as successful "even if those objects
+subsequently degraded" (gitops-engine `sync_context.go`). To unstick once:
+patch the Application with `operation: null`, then hard refresh.
+
+## Job deadline vs a pod that never starts
+
+Observed: a pod scheduled but never started by the kubelet (no
+Pulling/Created/Started events) ends `DeadlineExceeded` after
+`activeDeadlineSeconds` and the Application shows Degraded. A deadline cannot
+fix a pod that never starts. `restartPolicy: OnFailure` with `backoffLimit`
+retries in place. Cause of the non-start was not determined.
