@@ -29,6 +29,14 @@ Observed behaviour while building parametric parts for FDM printing with OpenSCA
 - `--camera=cx,cy,cz,rx,ry,rz,dist` with `--projection=o` gives a usable orthographic section view when a `difference()` removes half the part.
 - OpenSCAD writes ASCII STL by default; the `3d-models` render script writes binary, so a locally exported STL does not byte-match the committed one.
 
+## Transform order and clearance checks
+
+- `translate(t) rotate([-90, 0, 0]) child` applies the rotation first, so a translate written outside the rotate moves in the world frame, not the child's. After `rotate([-90, 0, 0])` the child's local +y is world -z; a slot cut placed with `translate` inside the rotate needs its z position negated, outside it does not (a sign slip put all slots at negative z and the cut silently missed).
+- `multmatrix` with a negative determinant (a mirrored frame) renders and exports without complaint; only the handedness of asymmetric details flips.
+- A tangent quarter-circle fillet between a wall and a floor is one polygon: centre at (wall x + r, floor y + r), arc points at `centre + r*[cos a, sin a]` for a from -90 to -180. It is tangent to both, so it has no step; a spline joined to a lens-following arc looked wavy.
+- A clearance check without a mesh viewer: `intersection()` of the part with the keep-out volume (belt path, pulley, lens cylinder grown by the margin) exported to STL. An empty result makes the CLI print "Current top level object is empty" and write no file, which means no overlap; a written file means a hit.
+- Concentric circle `hull()` slots add zero-area collinear triangles to the exported mesh; a strict degenerate-triangle check counts them, the slicer does not care.
+
 ## Checking an STL without a slicer
 
 A short script over the exported triangles finds the defects above: for every directed edge, it must occur once and its reverse once (otherwise the mesh is not watertight), and the triangle area must be above about 1e-6 mm2 (otherwise a sliver or a collapsed triangle). Vertices need rounding to about 1e-4 mm before the edge match.
