@@ -71,3 +71,9 @@ the event (a trigger on the review) uses no runner time until it fires.
 `gh pr view --json mergeStateStatus` reports `BLOCKED` when required reviews
 or checks are missing. `mergeable` is `UNKNOWN` until GitHub has recomputed
 it after a push or a base change.
+
+## Built-in thread-resolution gate
+
+The ruleset parameter `required_review_thread_resolution: true` (in the `pull_request` rule) is GitHub's own "all conversations resolved" gate. It passes on a PR that never had a review thread.
+
+A workflow triggered by `pull_request_review` never produces a check that can be derived as a required status check from `pull_request` workflows (see above). A state label on a PR is not bound to a head commit: it stays after a new push until something rewrites it.
