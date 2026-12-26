@@ -149,6 +149,8 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 
 ## Kubernetes
 
+- [kubernetes/argocd-prune-leftovers.md](kubernetes/argocd-prune-leftovers.md) — Argo CD Application without automated prune leaves live objects behind after manifests leave git; delete manually
+- [kubernetes/k3s-network-policy.md](kubernetes/k3s-network-policy.md) — k3s embedded kube-router NetworkPolicy: denial shows as `Connection refused` not a timeout; unconfirmed field reports on podSelector-only same-namespace peers
 - [kubernetes/applicationset-safety.md](kubernetes/applicationset-safety.md) — Argo CD ApplicationSet safety defaults: `preserveResourcesOnDeletion: true` for stateful generators, `goTemplateOptions: [missingkey=error]` for Go templates
 - [kubernetes/argocd-sync-drift.md](kubernetes/argocd-sync-drift.md) — five causes of perpetual Argo CD OutOfSync: `ignoreDifferences` group-key stripping, kubeseal null-timestamp drift, Synced-vs-unchanged-resource distinction, StatefulSet `volumeClaimTemplates` apiVersion/kind fill, Grafana datasource UID name-match preservation; hand-edited resource kept by `ignoreDifferences` + `RespectIgnoreDifferences=true`, `subPath` mounts never update
 - [kubernetes/cert-manager-cluster-ca.md](kubernetes/cert-manager-cluster-ca.md) — one cluster-scoped cert-manager CA issuing into several namespaces: namespaced Issuer limits, ClusterIssuer CA secret in the cluster resource namespace, `rotationPolicy: Never` on the CA, tenant `edit` roles being able to request privileged-subject certificates (`aggregateClusterRoles`)
@@ -170,6 +172,7 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 
 ## Observability
 
+- [observability/prometheus-alertmanager-rules.md](observability/prometheus-alertmanager-rules.md) — invalid PrometheusRule rejected by the operator webhook and failing the whole Argo CD sync (`vector(time())`), Alertmanager label identity and no re-page on identical labels, PagerDuty maintenance mode drops events, deleted-rule resolve path, exporters sleeping a refresh interval after a racy first poll
 - [observability/readiness-probes.md](observability/readiness-probes.md) — why mission-capability vs dependency split matters (ServiceMonitor scrape gaps)
 - [observability/loki-recording-rules.md](observability/loki-recording-rules.md) — LogQL recording rule gotchas: timestamp comparison, count_over_time grouping, ruler remote_write config format
 
