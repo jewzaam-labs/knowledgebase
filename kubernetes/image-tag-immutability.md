@@ -104,6 +104,10 @@ pin digests instead.
   exhibit different behavior — symptomatic of split-digest state
   across nodes.
 
+## Path-filtered image workflows
+
+With path-filtered image workflows (one workflow per image), a commit that touches only the files of one image builds only that image. Waiting for a tag of that commit's sha on the other image never ends. Pin each image from the commit that last built it.
+
 ## Provenance
 
 Rule surfaced while verifying acceptance criteria for a

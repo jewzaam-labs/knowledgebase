@@ -50,7 +50,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 |---|---|
 | [fabcheck](build/fabcheck.md) | Fabcheck tool internals: language coverage, dist-name resolution modes, gaps |
 | [GitLab Container Registry](build/gitlab-container-registry.md) | Resolving an image tag to a manifest digest via the GitLab Container Registry API; repository-id path requirement; multi-arch tag size/revision fields |
-| [GitHub App Service Identity](build/github-app-service-identity.md) | App installation token flow, bot login vs App slug, fine-grained PAT repository limits, draft PRs skipping automatic review, commit statuses only superseded |
+| [GitHub App Service Identity](build/github-app-service-identity.md) | App installation token flow, bot login vs App slug, fine-grained PAT repository limits, draft PRs skipping automatic review, commit statuses only superseded, per-owner installation scope, requested-reviewers permissions |
 | [GitHub Actions Required Checks](build/github-actions-required-checks.md) | `pull_request_review_thread` not a workflow trigger, merge-ref workflow file, same-name check runs accumulating, required check pending until it runs, skipped jobs passing, `mergeStateStatus`/`mergeable` values |
 | [GHCR Publishing](build/ghcr-publish.md) | Why fine-grained PATs fail, classic PAT scoping, OCI label linkage mechanics, first-publish-private behavior |
 | [GitHub Workflow and Review Gates](build/github-workflow-and-review-gates.md) | `pull_request_review_thread` is not a workflow trigger, PR author cannot self-approve, code-owner review of author-only files |
@@ -101,6 +101,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Git Worktrees](common/git-worktrees.md) | One branch per worktree (exact error), isolation, dirty-worktree removal needs `--force` |
 | [Git Remote Discovery](common/git-remote-discovery.md) | Why `origin`/`upstream` are conventions not contracts |
 | [Mermaid Rendering](common/mermaid-rendering.md) | Node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting |
+| [GitHub Search, Labels and PR Create](common/github-search-labels-and-pr-create.md) | `/search/issues` qualifiers and limits, `updated_at` change gating, implicit grey labels, `gh pr create --head` on a non-fork |
 | [GitHub Projects v2 and gh](common/github-projects-v2-and-gh.md) | Polling cost, single-select option replacement, view API limits, `since` filters, rate limits, `gh` quoting on PowerShell 5.1, `--attach`, submitted reviews clearing review requests |
 | [PowerShell 5.1 Traps](common/powershell-5-1-traps.md) | `ConvertFrom-Json` array unrolling, case-insensitive variables, ANSI source, `Set-Content` BOM |
 | [SQLite foreign_keys PRAGMA](common/sqlite-foreign-keys-pragma.md) | `PRAGMA foreign_keys` silently ignored inside a transaction; table rebuild order |

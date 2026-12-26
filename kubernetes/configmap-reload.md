@@ -60,3 +60,7 @@ Any change to the ConfigMap content changes the checksum, which changes the
 Pod template hash, which forces a rollout. Works without an extra controller
 but only covers ConfigMaps the chart author opted to hash. New ConfigMaps
 added by an end-user values override are not covered.
+
+## Propagation delay
+
+A ConfigMap mounted as a volume (directory, no `subPath`) reaches the pod up to 1-2 minutes after the edit (observed). A process that re-reads the file must wait that long before it sees the change.

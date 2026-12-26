@@ -102,3 +102,10 @@ by a sync. Observed requirements, Argo CD v2.13.2:
   object, hard-refresh the Application, and check the edit survived.
 - Mount such a ConfigMap as a **directory**, not with `subPath`: Kubernetes
   never updates a `subPath` mount when the ConfigMap changes.
+
+## Removed from git with `prune: false`
+
+Observed on an Argo CD app-of-apps cluster with `prune: false`.
+
+- A resource removed from git stays in the cluster. The Application shows OutOfSync with `requiresPruning: true` on exactly that resource while staying Healthy. It clears when the object is deleted by hand.
+- An Application removed from an app-of-apps parent the same way keeps existing. Without the resources finalizer, deleting it does not cascade to its resources. When its source path no longer exists it shows sync `Unknown` with `ComparisonError ... app path does not exist`.

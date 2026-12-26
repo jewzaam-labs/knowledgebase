@@ -25,3 +25,20 @@ Facts from running an automated PR-review service against GitHub.
 
 - Automatic reviews triggered by "ready for review" do not run while the PR is a draft. Converting a PR to draft before its review posted cancelled the review.
 - Commit statuses cannot be deleted, only superseded by a newer status of the same context. To clear a "running" status, post `success` with a neutral description.
+
+## Installation scope
+
+Observed with a GitHub App installed on an organization (all repositories) and on a user account (selected repositories).
+
+- A private GitHub App can only be installed on the account that owns it. To install an organization-owned App on a personal account it must be made public (docs).
+- `GET /apps/{slug}` answers 404 for a private App and for a wrong slug, so a 404 does not prove the App is private. The bot login is `<slug>[bot]`.
+- Each installation has its own id and its own rate-limit bucket.
+- A client configured with ONE fixed installation id uses that installation for every owner. Here the user account was listed with the organization's repositories, and every search result for it was outside "its" installation. Look the installation up per owner (`GET /orgs/{org}/installation`, `GET /users/{user}/installation`); never pin one id for several owners.
+- `repository_selection` (`all` | `selected`) is a required field of the installation object. `GET /installation/repositories` (installation token) lists what the installation can access (`total_count`, `repositories[]`, paginated 100).
+
+## Requesting reviewers
+
+- `POST /repos/{o}/{r}/pulls/{n}/requested_reviewers` needs Pull requests: write. An App that can post reviews already has it.
+- It answers 422 when the requested user is not a collaborator.
+- A PR author who is not a collaborator (a fork PR into a personal repository) cannot request reviewers; an App with the permission can do it for them.
+- Collaborators on personal-account repositories get write access; there is no triage role.
