@@ -40,6 +40,11 @@ subgraph Name["Label with (special) chars"]
 
 Unquoted labels with these characters cause Mermaid parse errors. This applies to subgraph names only — node labels have different quoting rules.
 
+## C4 Diagrams and erDiagram
+
+- `C4Context` / `C4Container` diagrams place relation labels on top of boxes and of each other once there are more than a few relations. The same content as a `flowchart` with `subgraph` blocks stays readable. `UpdateLayoutConfig` did not fix the overlap.
+- `erDiagram` attributes are `type name`. Descriptions in the type position render as two unlabeled columns and read as fake types. For a design document, show relationships only in the diagram and put columns in a table.
+
 ## Cross-Reference
 
 Prescriptive companion: [standards/common/documentation-diagrams.md](https://github.com/jewzaam/standards/blob/main/common/documentation-diagrams.md)

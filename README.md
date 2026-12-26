@@ -100,7 +100,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [GitHub Stacked PRs](common/github-stacked-prs.md) | `gh stack link`, fork PRs cannot be stacked, automatic retarget |
 | [Git Worktrees](common/git-worktrees.md) | One branch per worktree (exact error), isolation, dirty-worktree removal needs `--force` |
 | [Git Remote Discovery](common/git-remote-discovery.md) | Why `origin`/`upstream` are conventions not contracts |
-| [Mermaid Rendering](common/mermaid-rendering.md) | Node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting |
+| [Mermaid Rendering](common/mermaid-rendering.md) | Node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting, C4 label overlap, `erDiagram` attribute columns |
 | [GitHub Search, Labels and PR Create](common/github-search-labels-and-pr-create.md) | `/search/issues` qualifiers and limits, `updated_at` change gating, implicit grey labels, `gh pr create --head` on a non-fork |
 | [GitHub Projects v2 and gh](common/github-projects-v2-and-gh.md) | Polling cost, single-select option replacement, view API limits, `since` filters, rate limits, `gh` quoting on PowerShell 5.1, `--attach`, submitted reviews clearing review requests |
 | [PowerShell 5.1 Traps](common/powershell-5-1-traps.md) | `ConvertFrom-Json` array unrolling, case-insensitive variables, ANSI source, `Set-Content` BOM |
@@ -109,6 +109,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Windows 11 and PowerShell 5.1](common/windows-11-and-powershell-5-1.md) | Windows 11 Home gaps, `conhost --headless`, whisper.cpp on Windows, PowerShell 5.1 traps, slow `Get-CimInstance` under load |
 | [VS Code / GNOME Window Calls](common/vscode-gnome-window-calls.md) | `wm_class` is `com.microsoft.VSCode` not `code`; shared pid across windows makes terminal-tab attribution unobservable; `List` response shape, null-title guard, title-to-workspace extraction; `gdbus` vs `psutil.children(recursive=True)` call cost |
 | [OpenSCAD CLI 2021.01](common/openscad-cli-2021.md) | `-D` string quoting, no `--backend`, headless PNG renders, 2D SVG export, `rotate_extrude(angle)`, slow CGAL STL export of unions with text |
+| [S3 Bucket-Count Limits](common/s3-bucket-count-limits.md) | MinIO, Amazon S3 and Cloudflare R2 bucket limits; global S3 bucket namespace; bucket-per-tenant design consequences |
 
 ## [Containers](containers/)
 
@@ -162,7 +163,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [k3s Network Policy](kubernetes/k3s-network-policy.md) | Embedded kube-router: denial is `Connection refused`, unconfirmed podSelector-only peer reports |
 | [Argo CD Sync Drift](kubernetes/argocd-sync-drift.md) | Four causes of perpetual OutOfSync: ignoreDifferences group stripping, kubeseal timestamp drift, Synced-vs-unchanged distinction, Grafana datasource UID preservation |
 | [cert-manager Cluster CA](kubernetes/cert-manager-cluster-ca.md) | One cluster-scoped CA for several namespaces; namespaced Issuer limits; CA key rotation policy; tenant edit rights vs privileged certificates |
-| [HTTPS for Tailnet-Only Hosts](kubernetes/cert-manager-dns01-private-hosts.md) | DNS-01 provider limits (Namecheap API/DDNS, Cloudflare Free subdomain zones), Cloudflare token scopes, `.dev` HSTS, Secret-mount ordering, Google OAuth client and consent facts |
+| [HTTPS for Tailnet-Only Hosts](kubernetes/cert-manager-dns01-private-hosts.md) | DNS-01 provider limits (Namecheap API/DDNS, Cloudflare Free subdomain zones), Cloudflare token scopes, `.dev` HSTS, Secret-mount ordering, Google OAuth client and consent facts, ID token `amr` claim |
 | [Cloudflare Tunnel](kubernetes/cloudflare-tunnel.md) | Remotely managed tunnel setup, `TUNNEL_TOKEN` connector, published routes, CNAME target, UID 65532, `/ready` |
 | [ConfigMap Reload](kubernetes/configmap-reload.md) | Why kubelet doesn't restart on CM/Secret content change; Reloader direct-mount gotcha |
 | [GitOps Polling vs Webhooks](kubernetes/gitops-polling-vs-webhooks.md) | Argo CD default 3-min poll latency; webhook setup |
@@ -219,6 +220,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 |---|---|
 | [Ad Blocker Class Names](web/ad-blocker-class-names.md) | EasyList hides `ad-` prefixed classes; dialogs render empty only with an ad blocker |
 | [Aladin Lite Image Layers](web/aladin-lite-image-layers.md) | JPEG or PNG only; PNG alpha blends over lower layers |
+| [Cookie Scoping](web/cookie-scoping.md) | `__Host-` prefix requirements, path-limited cookies lose it, same-site across hosts, separate host for privileged pages |
 | [file:// Navigation](web/file-url-navigation.md) | http(s) pages cannot navigate to `file://` or UNC links |
 | [MediaRecorder Formats](web/mediarecorder-formats.md) | No common recording format across browsers; probe and sniff |
 
