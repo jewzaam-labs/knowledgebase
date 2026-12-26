@@ -157,6 +157,8 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | Doc | Description |
 |---|---|
 | [ApplicationSet Safety](kubernetes/applicationset-safety.md) | Argo CD cascade-delete behavior, Go template missing-key semantics |
+| [Argo CD Prune Leftovers](kubernetes/argocd-prune-leftovers.md) | Without automated prune, objects removed from git stay live; delete manually |
+| [k3s Network Policy](kubernetes/k3s-network-policy.md) | Embedded kube-router: denial is `Connection refused`, unconfirmed podSelector-only peer reports |
 | [Argo CD Sync Drift](kubernetes/argocd-sync-drift.md) | Four causes of perpetual OutOfSync: ignoreDifferences group stripping, kubeseal timestamp drift, Synced-vs-unchanged distinction, Grafana datasource UID preservation |
 | [cert-manager Cluster CA](kubernetes/cert-manager-cluster-ca.md) | One cluster-scoped CA for several namespaces; namespaced Issuer limits; CA key rotation policy; tenant edit rights vs privileged certificates |
 | [HTTPS for Tailnet-Only Hosts](kubernetes/cert-manager-dns01-private-hosts.md) | DNS-01 provider limits (Namecheap API/DDNS, Cloudflare Free subdomain zones), Cloudflare token scopes, `.dev` HSTS, Secret-mount ordering, Google OAuth client and consent facts |
@@ -180,6 +182,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | Doc | Description |
 |---|---|
 | [Loki Recording Rules](observability/loki-recording-rules.md) | LogQL recording rule gotchas: timestamp comparison, count_over_time grouping, ruler remote_write config format |
+| [Prometheus Rules and Alertmanager](observability/prometheus-alertmanager-rules.md) | Rule validation webhook failing Argo CD sync, alert label identity and re-paging, PagerDuty maintenance mode, deleted-rule resolve, exporter refresh-interval race |
 | [Readiness Probes](observability/readiness-probes.md) | Why mission-capability vs dependency split matters (ServiceMonitor scrape gaps) |
 
 ## [OpenCode](opencode/)
