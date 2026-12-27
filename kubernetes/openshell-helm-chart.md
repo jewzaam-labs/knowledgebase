@@ -211,3 +211,12 @@ sources, not run:
 - With `pkiInitJob.enabled=false` the chart no longer sets
   `OPENSHELL_PEER_TLS_CA_FILE`; only gateway-to-gateway relays with more than one
   replica depend on it.
+
+- With `mtls_auth.operator_enabled` set and unauthenticated users disallowed, a
+  client certificate signed by the right CA connects (`openshell status` shows
+  Connected) but every call fails with "missing authorization header" ("The
+  request does not have valid authentication credentials") unless the
+  certificate subject has exactly `OU=operator`. cert-manager ECDSA P-256 client
+  keys in the default encoding (`BEGIN EC PRIVATE KEY`) are accepted by the
+  openshell CLI 0.1.13 as is, with no PKCS#8 conversion. The snap build keeps the
+  files under `~/snap/openshell/common/.config/openshell/gateways/<name>/mtls`.

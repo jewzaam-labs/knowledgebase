@@ -113,3 +113,9 @@ code.
   `--wait` command was killed after about 10 minutes with the notification
   "stopped after reaching its background time limit". The session recovered by
   re-running it with an explicit `timeout` of 7200000 ms.
+
+## Bash mode (`!cmd`) is interactive only
+
+`!cmd` is an input-box feature of the interactive client. In
+`claude -p "!ls"` the text is sent to the model as an ordinary prompt: the model
+ran `ls` itself (cost about $0.005).

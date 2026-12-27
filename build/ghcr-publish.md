@@ -60,3 +60,17 @@ Surfaced while building
 — added a Makefile push-image target and walked the operator through the
 fine-grained-token dead-end before landing on classic PAT for the manual
 path.
+
+## Package first published outside Actions is not writable by `GITHUB_TOKEN`
+
+A package first published by hand (for example with a PAT) is not writable by
+the repository's `GITHUB_TOKEN`: the push fails with
+`denied: permission_denied: write_package` until the package settings, "Manage
+Actions access", grant the repository Write.
+
+## Repository transfer changes the namespace
+
+After a repository transfer (user to organization), a workflow that pushes to
+`ghcr.io/${{ github.repository_owner }}/<name>` publishes to the new owner's
+namespace. Digests published under the old owner do not exist under the new
+path (manifest GET returns 404) until the image is rebuilt there.

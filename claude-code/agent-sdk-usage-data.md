@@ -271,3 +271,31 @@ Mapping from SDK → this shape:
 implements this mapping end-to-end (accumulator, payload builder, HTTP POST,
 and model lookup table). Tests are at
 `tests/test_agentpulse_statusline.py`.
+
+## `claude -p "/usage"` and the per-query `rate_limit_event`
+
+Observed with Claude Code 2.1.330 on Windows and 2.1.352 in a Linux sandbox.
+
+- `claude -p "/usage"` (alias `/cost` gave the same) is handled locally: 0
+  turns, 0 tokens, `total_cost_usd` 0. `/context` also works locally; `/status`
+  answers "isn't available in this environment".
+- With `--output-format stream-json --verbose` the assistant line carries
+  `usage_report.rate_limits.limits[]`. Each entry has `kind` (`session`,
+  `weekly_all`, `weekly_scoped`), `group`, `percent` (integer), `resets_at`
+  (ISO 8601 UTC), `scope` (for `weekly_scoped`, e.g.
+  `{"model":{"display_name":"Fable"}}`), `severity` (`normal` seen) and
+  `is_active` (true for the binding limit). `rate_limits.extra_usage` has
+  `is_enabled`, `monthly_limit`, `used_credits`, `utilization`, `currency`. The
+  result line carries `credential_expires_at`.
+- In a sandbox whose Claude credential is held by a gateway proxy (the sandbox
+  sees only a placeholder; init shows `apiKeySource` "none"), `/usage` is still
+  0 tokens but returns only the session cost block ("Estimated cost: $0.0000
+  ...") with no `usage_report` or `rate_limits`.
+- Any model call with `--output-format stream-json --verbose` emitted a
+  `rate_limit_event` per query, even for a one-word haiku run (about $0.005),
+  although the SDK documentation says it fires on status change.
+  `rate_limit_info` has `status`, `resetsAt`, `rateLimitType`, `overageStatus`,
+  `overageDisabledReason`, `isUsingOverage` and `unifiedWindows` with
+  `five_hour` and `seven_day`, each `{utilization (0..1), resetsAt (unix
+  seconds), status}`. It also works with a gateway-held long-lived token.
+  Per-model weekly windows do not appear there; `/usage` has them.

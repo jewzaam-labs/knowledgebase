@@ -62,6 +62,7 @@ When adding a new knowledgebase doc:
 - [build/gitlab-container-registry.md](build/gitlab-container-registry.md) — resolving an image tag to a manifest digest via the GitLab Container Registry API
 - [build/github-app-service-identity.md](build/github-app-service-identity.md) — GitHub App installation token flow (RS256 JWT, 1 hour token, no `GET /user`), bot login vs App slug and `[bot]` suffix, fine-grained PAT repository selection and 50-repo cap, no automatic review while a PR is draft, commit statuses only superseded, private-App install limits, one installation id per owner, `repository_selection`, requested-reviewers permissions
 - [build/github-actions-required-checks.md](build/github-actions-required-checks.md) — `pull_request_review_thread` is not a workflow trigger (invalid workflow file, zero jobs, no check), workflow file taken from the PR merge ref, same-name check runs accumulating until rerun, "Waiting for status to be reported" blocking merge, `pull_request_review` triggers leaving the check pending, skipped jobs passing a required check, polling vs event waits, `mergeStateStatus` BLOCKED and `mergeable` UNKNOWN, `required_review_thread_resolution` ruleset gate, labels not head-bound
+- [build/github-actions-reusable-workflows.md](build/github-actions-reusable-workflows.md) — reusable workflow must sit in `.github/workflows/`, `job.workflow_repository`/`job.workflow_sha` for its own checkout, org secrets unavailable to private repos on GitHub Free, `create-github-app-token` v3 `client-id` and OIDC, App bot pushes into the target repo, `workflow_call`-only workflows give no PR check
 
 ## Claude Code
 
@@ -109,6 +110,7 @@ When adding a new knowledgebase doc:
 - [common/atlassian-api-auth.md](common/atlassian-api-auth.md) — Atlassian API token types, scoping, URL routing, auth methods, and network policy granularity
 - [common/commit-conventions.md](common/commit-conventions.md) — commit type taxonomy evolution from AngularJS through Angular to Conventional Commits; why `chore` and `style` persist despite Angular dropping them
 - [common/crlf-wsl.md](common/crlf-wsl.md) — CRLF line endings silently break bash scripts under WSL; detection, one-off fix, and durable `.gitattributes` prevention
+- [common/bash-jsonpath-escaping.md](common/bash-jsonpath-escaping.md) — `${f//./\.}` inside a double-quoted kubectl jsonpath loses the backslash on bash 5.x, giving empty output and 0-byte files
 - [common/gdbus-gvariant-escaping.md](common/gdbus-gvariant-escaping.md) — gdbus GVariant double-escaping of quotes in D-Bus extension output, JSON parsing fix
 - [common/flock-inherited-descriptor.md](common/flock-inherited-descriptor.md) — util-linux `flock FILE CMD`: CMD inherits the locked descriptor so killing flock does not release the lock; `-o` closes it first
 - [common/git-worktrees.md](common/git-worktrees.md) — one branch per worktree (exact error), worktree isolation, removing a dirty worktree needs `--force`
