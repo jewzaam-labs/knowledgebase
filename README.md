@@ -52,6 +52,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [GitLab Container Registry](build/gitlab-container-registry.md) | Resolving an image tag to a manifest digest via the GitLab Container Registry API; repository-id path requirement; multi-arch tag size/revision fields |
 | [GitHub App Service Identity](build/github-app-service-identity.md) | App installation token flow, bot login vs App slug, fine-grained PAT repository limits, draft PRs skipping automatic review, commit statuses only superseded, per-owner installation scope, requested-reviewers permissions |
 | [GitHub Actions Required Checks](build/github-actions-required-checks.md) | `pull_request_review_thread` not a workflow trigger, merge-ref workflow file, same-name check runs accumulating, required check pending until it runs, skipped jobs passing, `mergeStateStatus`/`mergeable` values |
+| [GitHub Actions Reusable Workflows](build/github-actions-reusable-workflows.md) | Reusable workflow location and own-repo checkout via `job.workflow_*`, org secrets on GitHub Free, `create-github-app-token` v3, App bot pushes, `workflow_call`-only gives no PR check |
 | [GHCR Publishing](build/ghcr-publish.md) | Why fine-grained PATs fail, classic PAT scoping, OCI label linkage mechanics, first-publish-private behavior |
 | [GitHub Workflow and Review Gates](build/github-workflow-and-review-gates.md) | `pull_request_review_thread` is not a workflow trigger, PR author cannot self-approve, code-owner review of author-only files |
 | [PyInstaller Windows Installer](build/pyinstaller-windows-installer.md) | PyInstaller/Inno Setup behaviors: astropy hook vs pytest, `copy_metadata`, hiddenimports, GUI+console exes, Inno Setup missing from GitHub Windows runners, conflicting `git+` pins |
@@ -94,6 +95,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 |---|---|
 | [Atlassian API Authentication](common/atlassian-api-auth.md) | Token types, scoping, URL routing, auth methods, network policy granularity |
 | [Commit Conventions](common/commit-conventions.md) | Commit type taxonomy evolution from AngularJS through Angular to Conventional Commits; why `chore` and `style` persist |
+| [Bash jsonpath Escaping](common/bash-jsonpath-escaping.md) | `${f//./\.}` in a double-quoted kubectl jsonpath loses the backslash on bash 5.x, empty output |
 | [CRLF Line Endings Under WSL](common/crlf-wsl.md) | CRLF silently breaks bash scripts; detection via `file`, one-off `dos2unix`, durable `.gitattributes` prevention |
 | [gdbus GVariant Escaping](common/gdbus-gvariant-escaping.md) | gdbus GVariant double-escaping of quotes in D-Bus extension output, JSON parsing fix |
 | [flock inherited descriptor](common/flock-inherited-descriptor.md) | `flock FILE CMD` lets CMD inherit the lock; `-o` closes the descriptor so killing flock releases it |
