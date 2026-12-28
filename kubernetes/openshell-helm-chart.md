@@ -74,6 +74,24 @@ Both escapes skip the generation branch entirely:
   Kubernetes Secrets instead. Its RBAC Role grants read/write on **all** Secrets
   in the configured namespace.
 
+The break is latent: a running gateway keeps the KEK it read at start, so
+nothing fails until the gateway pod restarts (seen 2026-12-28 after a node
+reboot). Then every sandbox's supervisor fails with `default credential storage
+object was encrypted with a different key-encryption key`, and creates time out
+in `ConfigurationPending`.
+
+Recovering after the old KEK is gone means wiping the gateway DB (PVC
+`openshell-data-<pod>`). That wipe also removes, besides the providers:
+
+- **Workspace records.** `openshell workspace create --name <ns>` must be run
+  again before anything else; until then `ImportProviderProfiles` and creates
+  are rejected with `reason:rejected:not_found` (gateway OCSF log).
+- **Its view of existing sandboxes.** Their `Sandbox` CRs
+  (`sandboxes.agents.x-k8s.io`) survive. A create under the same name then gets
+  Kubernetes 409 `AlreadyExists` while the gateway reports the sandbox absent,
+  and `DeleteSandbox` returns `no_op:already_absent`, so the client never cleans
+  up. Delete those CRs with kubectl.
+
 ## Agent Sandbox preflight hard-fails rendering
 
 From v0.0.112, `templates/agent-sandbox-preflight.yaml` calls `fail` unless
