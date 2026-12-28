@@ -83,3 +83,7 @@ A workflow triggered by `pull_request_review` never produces a check that can be
 Observed 2026-12-27: in a private repo, `pull_request` workflows did not run for PRs opened from a fork. No run appeared at all, not even `action_required`. PRs from branches inside the repo ran normally.
 
 Cause: private repos run workflows for fork PRs only when "Run workflows from fork pull requests" is enabled (Settings > Actions > General > Fork pull request workflows). An organization-level "off" cannot be overridden per repo. Because no run exists, a required check on such a PR stays "Waiting for status to be reported". Source: [Managing GitHub Actions settings for a repository, "Enabling workflows for forks of private repositories"](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
+
+## Fork PR runs can wait for approval, and `GITHUB_TOKEN` is read-only
+
+Observed: workflow runs for a fork PR can sit in `action_required` until a maintainer approves them. A step that writes to the PR (comment, label, review) with `GITHUB_TOKEN` fails with 403 on fork PRs, because the token is read-only there.
