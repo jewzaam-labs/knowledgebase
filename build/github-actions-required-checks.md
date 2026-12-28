@@ -77,3 +77,9 @@ it after a push or a base change.
 The ruleset parameter `required_review_thread_resolution: true` (in the `pull_request` rule) is GitHub's own "all conversations resolved" gate. It passes on a PR that never had a review thread.
 
 A workflow triggered by `pull_request_review` never produces a check that can be derived as a required status check from `pull_request` workflows (see above). A state label on a PR is not bound to a head commit: it stays after a new push until something rewrites it.
+
+## Fork PRs on private repos run no workflows by default
+
+Observed 2026-12-27: in a private repo, `pull_request` workflows did not run for PRs opened from a fork. No run appeared at all, not even `action_required`. PRs from branches inside the repo ran normally.
+
+Cause: private repos run workflows for fork PRs only when "Run workflows from fork pull requests" is enabled (Settings > Actions > General > Fork pull request workflows). An organization-level "off" cannot be overridden per repo. Because no run exists, a required check on such a PR stays "Waiting for status to be reported". Source: [Managing GitHub Actions settings for a repository, "Enabling workflows for forks of private repositories"](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
