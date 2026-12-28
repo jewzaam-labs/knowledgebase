@@ -112,6 +112,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [VS Code / GNOME Window Calls](common/vscode-gnome-window-calls.md) | `wm_class` is `com.microsoft.VSCode` not `code`; shared pid across windows makes terminal-tab attribution unobservable; `List` response shape, null-title guard, title-to-workspace extraction; `gdbus` vs `psutil.children(recursive=True)` call cost |
 | [OpenSCAD CLI 2021.01](common/openscad-cli-2021.md) | `-D` string quoting, no `--backend`, headless PNG renders, 2D SVG export, `rotate_extrude(angle)`, slow CGAL STL export of unions with text |
 | [S3 Bucket-Count Limits](common/s3-bucket-count-limits.md) | MinIO, Amazon S3 and Cloudflare R2 bucket limits; global S3 bucket namespace; bucket-per-tenant design consequences |
+| [MinIO Policy and Distribution](common/minio-policy-and-distribution.md) | Policy wildcard `*` matching `/`, `?` pinning, `mc admin user info` fields, binary/image distribution failures |
 
 ## [Containers](containers/)
 
@@ -187,6 +188,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 |---|---|
 | [Loki Recording Rules](observability/loki-recording-rules.md) | LogQL recording rule gotchas: timestamp comparison, count_over_time grouping, ruler remote_write config format |
 | [Prometheus Rules and Alertmanager](observability/prometheus-alertmanager-rules.md) | Rule validation webhook failing Argo CD sync, alert label identity and re-paging, PagerDuty maintenance mode, deleted-rule resolve, exporter refresh-interval race |
+| [Vector kubernetes_logs Namespace Exclusion](observability/vector-kubernetes-logs-exclude-namespace.md) | `extra_field_selector` dropping a namespace |
 | [Readiness Probes](observability/readiness-probes.md) | Why mission-capability vs dependency split matters (ServiceMonitor scrape gaps) |
 
 ## [OpenCode](opencode/)

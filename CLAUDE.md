@@ -126,6 +126,7 @@ When adding a new knowledgebase doc:
 - [common/vscode-gnome-window-calls.md](common/vscode-gnome-window-calls.md) — GNOME `window-calls` extension facts for VS Code windows: `wm_class` is `com.microsoft.VSCode` not `code`, shared pid across windows making terminal-tab attribution unobservable, `List` response shape and null-title guard, title-to-workspace extraction, `gdbus` vs `psutil.children(recursive=True)` call cost
 - [common/openscad-cli-2021.md](common/openscad-cli-2021.md) — OpenSCAD 2021.01 command line: `-D` strings, no `--backend`, headless PNG with `--camera`, 2D SVG export, `rotate_extrude(angle)`, CGAL STL export of unions with text taking minutes
 - [common/s3-bucket-count-limits.md](common/s3-bucket-count-limits.md) — bucket-count limits of MinIO (500,000), Amazon S3 (10,000 default), Cloudflare R2 (1,000,000); global S3 namespace; bucket-per-tenant design consequences
+- [common/minio-policy-and-distribution.md](common/minio-policy-and-distribution.md) — MinIO policy `Resource` `*` also matching `/` and `?` pinning, `mc admin user info` fields and idempotent policy attach, `dl.min.io` 410 and quay 401 with workarounds
 
 Standards counterpart: [standards/common/documentation-diagrams.md](https://github.com/jewzaam/standards/blob/main/common/documentation-diagrams.md) — prescriptive rules for diagram structure
 
@@ -177,6 +178,7 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 ## Observability
 
 - [observability/prometheus-alertmanager-rules.md](observability/prometheus-alertmanager-rules.md) — invalid PrometheusRule rejected by the operator webhook and failing the whole Argo CD sync (`vector(time())`), Alertmanager label identity and no re-page on identical labels, PagerDuty maintenance mode drops events, deleted-rule resolve path, exporters sleeping a refresh interval after a racy first poll
+- [observability/vector-kubernetes-logs-exclude-namespace.md](observability/vector-kubernetes-logs-exclude-namespace.md) — `extra_field_selector` to drop a namespace from `kubernetes_logs`
 - [observability/readiness-probes.md](observability/readiness-probes.md) — why mission-capability vs dependency split matters (ServiceMonitor scrape gaps)
 - [observability/loki-recording-rules.md](observability/loki-recording-rules.md) — LogQL recording rule gotchas: timestamp comparison, count_over_time grouping, ruler remote_write config format
 
