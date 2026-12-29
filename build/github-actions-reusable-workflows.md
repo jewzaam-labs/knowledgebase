@@ -29,3 +29,10 @@ Free".
   workflow repository's organization (not tried).
 - A GitHub App's bot pushes branches into the target repository itself; an App
   has no fork.
+
+## Ref choice and triggers
+
+The caller's ref can be a SHA, tag or branch; the docs call the commit SHA the
+safest for stability and security. The called workflow declares only
+`on: workflow_call`; triggers, activity types and path filters stay in the
+caller. Source: <https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows>

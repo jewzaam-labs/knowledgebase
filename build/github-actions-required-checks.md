@@ -87,3 +87,14 @@ Cause: private repos run workflows for fork PRs only when "Run workflows from fo
 ## Fork PR runs can wait for approval, and `GITHUB_TOKEN` is read-only
 
 Observed: workflow runs for a fork PR can sit in `action_required` until a maintainer approves them. A step that writes to the PR (comment, label, review) with `GITHUB_TOKEN` fails with 403 on fork PRs, because the token is read-only there.
+
+## Skipped workflows, drafts, token-caused events, merge conflicts
+
+- A workflow skipped by a path or branch filter leaves its required checks
+  "Pending" and blocks the merge; a job skipped by `if:` reports "Success".
+  Source: <https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks>
+- `pull_request` has activity types `ready_for_review` and
+  `converted_to_draft`. Events caused by `GITHUB_TOKEN` create no workflow run,
+  except `workflow_dispatch` and `repository_dispatch`. Workflows do not run on
+  `pull_request` activity while the PR has a merge conflict. Source:
+  <https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows>
