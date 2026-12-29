@@ -15,3 +15,12 @@ workflow file path as the run name.
   can never get code-owner approval, except through admin bypass.
 - CODEOWNERS with several owners on one path needs approval from any one of
   them.
+
+## Jobs that never start: payment failure or spending limit
+
+When an organization's payment fails or its spending limit is reached, jobs
+never start. The check-run annotation reads "The job was not started because
+recent account payments have failed or your spending limit needs to be
+increased." Read it with
+`gh api repos/<o>/<r>/check-runs/<job id>/annotations`;
+`gh run view --log-failed` returns "log not found" for such a job.

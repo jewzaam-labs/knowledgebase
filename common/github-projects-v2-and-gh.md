@@ -97,3 +97,9 @@ Observed while building a PR auto-review runner.
   the user's pending review kept appearing in that search).
 - Inferred, unverified: `review-requested:@me` may match requests made to a
   team the user is on, which a personal review may not clear.
+
+## Pull request review comments paginate at 30
+
+`GET /repos/<o>/<r>/pulls/<n>/comments` returns 30 comments per page. Without
+`--paginate`, `gh api` returns only the first page and newer review comments
+are silently missing.

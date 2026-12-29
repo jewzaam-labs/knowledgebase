@@ -101,6 +101,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [gdbus GVariant Escaping](common/gdbus-gvariant-escaping.md) | gdbus GVariant double-escaping of quotes in D-Bus extension output, JSON parsing fix |
 | [flock inherited descriptor](common/flock-inherited-descriptor.md) | `flock FILE CMD` lets CMD inherit the lock; `-o` closes the descriptor so killing flock releases it |
 | [GitHub Stacked PRs](common/github-stacked-prs.md) | `gh stack link`, fork PRs cannot be stacked, automatic retarget |
+| [Google OIDC sub](common/google-oidc-sub.md) | `sub` is a large decimal string, identical across OAuth clients of one account |
 | [Git Worktrees](common/git-worktrees.md) | One branch per worktree (exact error), isolation, dirty-worktree removal needs `--force` |
 | [Git Remote Discovery](common/git-remote-discovery.md) | Why `origin`/`upstream` are conventions not contracts |
 | [Mermaid Rendering](common/mermaid-rendering.md) | Node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting, C4 label overlap, `erDiagram` attribute columns |
