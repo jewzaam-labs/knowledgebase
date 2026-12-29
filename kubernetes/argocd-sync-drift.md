@@ -109,3 +109,13 @@ Observed on an Argo CD app-of-apps cluster with `prune: false`.
 
 - A resource removed from git stays in the cluster. The Application shows OutOfSync with `requiresPruning: true` on exactly that resource while staying Healthy. It clears when the object is deleted by hand.
 - An Application removed from an app-of-apps parent the same way keeps existing. Without the resources finalizer, deleting it does not cascade to its resources. When its source path no longer exists it shows sync `Unknown` with `ComparisonError ... app path does not exist`.
+
+## CloudNativePG `Cluster` drifts when list items omit defaulted fields
+
+Observed on a k3s cluster with Argo CD and CloudNativePG 1.30.x. A `Cluster`
+stayed `OutOfSync` when list items in `spec.plugins[]` or `spec.managed.roles[]`
+left out fields the CRD defaults: `plugins[].enabled=true`,
+`roles[].inherit=true`, `roles[].connectionLimit=-1`. Argo CD diffs list items
+as a whole, so each defaulted field shows as drift. A `Cluster` without such
+lists stayed `Synced`. Setting the defaulted values explicitly in the manifest
+clears the drift.

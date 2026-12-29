@@ -74,3 +74,10 @@ After a repository transfer (user to organization), a workflow that pushes to
 `ghcr.io/${{ github.repository_owner }}/<name>` publishes to the new owner's
 namespace. Digests published under the old owner do not exist under the new
 path (manifest GET returns 404) until the image is rebuilt there.
+
+## Anonymous digest check fails on a private first-push package
+
+A package created by a first push is private. An anonymous token request
+`https://ghcr.io/token?scope=repository:<owner>/<name>:pull` then returns 401,
+so a CI step that verifies the digest anonymously before pinning fails until
+the package is made public. The image itself is pushed regardless.
