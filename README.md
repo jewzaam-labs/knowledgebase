@@ -107,6 +107,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Git Remote Discovery](common/git-remote-discovery.md) | Why `origin`/`upstream` are conventions not contracts |
 | [Mermaid Rendering](common/mermaid-rendering.md) | Node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting, C4 label overlap, `erDiagram` attribute columns |
 | [GitHub Search, Labels and PR Create](common/github-search-labels-and-pr-create.md) | `/search/issues` qualifiers and limits, `updated_at` change gating, implicit grey labels, `gh pr create --head` on a non-fork |
+| [GitHub Search, App Tokens and Commit Binding](common/github-search-and-app-tokens.md) | `advanced_search=true` for OR, App installation rate limits and token cache, `markPullRequestReadyForReview` needs contents write, no server push time, binding an approval to a commit via review `commit_id` |
 | [GitHub Projects v2 and gh](common/github-projects-v2-and-gh.md) | Polling cost, single-select option replacement, view API limits, `since` filters, rate limits, `gh` quoting on PowerShell 5.1, `--attach`, submitted reviews clearing review requests |
 | [PowerShell 5.1 Traps](common/powershell-5-1-traps.md) | `ConvertFrom-Json` array unrolling, case-insensitive variables, ANSI source, `Set-Content` BOM |
 | [SQLite foreign_keys PRAGMA](common/sqlite-foreign-keys-pragma.md) | `PRAGMA foreign_keys` silently ignored inside a transaction; table rebuild order |
