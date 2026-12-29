@@ -11,7 +11,7 @@ Observed behavior of the GitHub REST search API and GitHub App installation toke
 ## App installation rate limits
 
 - An installation's REST limit is 5000 per hour plus 50 per repository beyond 20, plus 50 per organization user beyond 20, capped at 12,500 ([docs](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)). An App installed on an org with 63 repos gets about 7150; one on a small user account gets 5000.
-- Each installation token has its own bucket. A metric fed from `X-RateLimit-Remaining` without an owner/installation label alternates between buckets and looks like a sawtooth.
+- The bucket belongs to the installation: every token minted for that installation shares it. A metric fed from `X-RateLimit-Remaining` without an owner/installation label mixes the buckets of several installations and looks like a sawtooth. Label it by installation or owner, never by token.
 
 ## Marking a draft ready from an App
 
