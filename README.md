@@ -103,6 +103,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [flock inherited descriptor](common/flock-inherited-descriptor.md) | `flock FILE CMD` lets CMD inherit the lock; `-o` closes the descriptor so killing flock releases it |
 | [GitHub Stacked PRs](common/github-stacked-prs.md) | `gh stack link`, fork PRs cannot be stacked, automatic retarget |
 | [Google OIDC sub](common/google-oidc-sub.md) | `sub` is a large decimal string, identical across OAuth clients of one account |
+| [Google OAuth tokens and Calendar sync](common/google-oauth-refresh-tokens-and-calendar-sync.md) | Refresh-token expiry (7 days in Testing, other causes, token cap), Calendar `syncToken` incremental sync, WorkManager 15-minute minimum |
 | [Git Worktrees](common/git-worktrees.md) | One branch per worktree (exact error), isolation, dirty-worktree removal needs `--force` |
 | [Git Remote Discovery](common/git-remote-discovery.md) | Why `origin`/`upstream` are conventions not contracts |
 | [Mermaid Rendering](common/mermaid-rendering.md) | Node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting, C4 label overlap, `erDiagram` attribute columns |
@@ -154,6 +155,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | Doc | Description |
 |---|---|
 | [Gaia TAP Star Counts](astro/gaia-tap.md) | Querying Gaia DR3 star counts through the ESA TAP service: request shape, box search, which ADQL forms failed |
+| [Weather Forecast APIs](astro/weather-forecast-apis.md) | weather.gov, Open-Meteo, MET Norway, 7Timer astro and Astrospheric compared: coverage, fields, usage terms |
 | [Plate Solving](astro/plate-solving.md) | ASTAP CLI and databases, astrometry.net under Cygwin, tetra3rs thresholds, scale hypotheses for processed jpgs |
 | [Object Lookup Services](astro/object-lookup-services.md) | SIMBAD mirror and TAP quirks, CDS Sesame, closed AstroBin API |
 | [NINA Target Scheduler](astro/nina-target-scheduler.md) | Target Scheduler plugin: which filter is taken first, exposure template fields, checking external database edits with the plugin's own API and planner |

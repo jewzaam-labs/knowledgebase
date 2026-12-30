@@ -116,6 +116,7 @@ When adding a new knowledgebase doc:
 - [common/gdbus-gvariant-escaping.md](common/gdbus-gvariant-escaping.md) — gdbus GVariant double-escaping of quotes in D-Bus extension output, JSON parsing fix
 - [common/flock-inherited-descriptor.md](common/flock-inherited-descriptor.md) — util-linux `flock FILE CMD`: CMD inherits the locked descriptor so killing flock does not release the lock; `-o` closes it first
 - [common/google-oidc-sub.md](common/google-oidc-sub.md) — Google OIDC `sub` is a large decimal string, identical across OAuth clients of one account
+- [common/google-oauth-refresh-tokens-and-calendar-sync.md](common/google-oauth-refresh-tokens-and-calendar-sync.md) — Google refresh-token expiry (7 days in Testing, other causes, 100-token cap), Calendar `syncToken` incremental sync, WorkManager 15-minute minimum
 - [common/git-worktrees.md](common/git-worktrees.md) — one branch per worktree (exact error), worktree isolation, removing a dirty worktree needs `--force`
 - [common/github-search-labels-and-pr-create.md](common/github-search-labels-and-pr-create.md) — `GET /search/issues` `user:` vs `repo:` qualifiers and the unchecked qualifier length, `updated_at` moving on push but not on thread resolution (change-gated polling), implicit `ededed` label creation and its permissions, `gh pr create --head` failing when the user repo is not a fork
 - [common/github-stacked-prs.md](common/github-stacked-prs.md) — `gh stack link`, fork PRs cannot be stacked, automatic retarget after the bottom PR merges
@@ -149,6 +150,7 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 ## Astronomy data services
 
 - [astro/gaia-tap.md](astro/gaia-tap.md) — Gaia DR3 star counts through the ESA TAP sync endpoint: request shape, box search, which ADQL forms failed
+- [astro/weather-forecast-apis.md](astro/weather-forecast-apis.md) — hourly forecast APIs compared: weather.gov, Open-Meteo, MET Norway, 7Timer astro, Astrospheric (coverage, fields, terms)
 - [astro/plate-solving.md](astro/plate-solving.md) — ASTAP CLI flags and one-line `.wcs`, database choice and hint sensitivity, brightness-based quad matching failing on stretched jpgs, silent database installers; astrometry.net under Cygwin (build, flags, index series, top-down row flip); tetra3rs thresholds and Gaia limits; scale hypotheses for processed jpgs
 - [astro/object-lookup-services.md](astro/object-lookup-services.md) — SIMBAD CfA mirror vs CDS 404, Sesame output, SIMBAD TAP case-sensitive LIKE and padded identifiers, size columns, closed AstroBin API and Cloudflare block
 - [astro/nina-target-scheduler.md](astro/nina-target-scheduler.md) — NINA Target Scheduler 5.9.6.1: filter order is exposure plan creation order (not template order), override and smart exposure order, exposure template fields and limits, non-nullable columns, read-only HTTP API and plan preview for checking external database edits, firewall prompt when the API starts
