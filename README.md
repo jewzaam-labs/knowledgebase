@@ -55,6 +55,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [GitHub Actions Billing](build/github-actions-billing.md) | Free org included minutes and rates, budget hard cap, billing-block job failure symptom, usage report CSV, private-repo Free plan limits, self-hosted charge postponed |
 | [GitHub Actions Reusable Workflows](build/github-actions-reusable-workflows.md) | Reusable workflow location and own-repo checkout via `job.workflow_*`, org secrets on GitHub Free, `create-github-app-token` v3, App bot pushes, `workflow_call`-only gives no PR check |
 | [GHCR Publishing](build/ghcr-publish.md) | Why fine-grained PATs fail, classic PAT scoping, OCI label linkage mechanics, first-publish-private behavior |
+| [Pinned raw GitHub Fetch](build/pinned-raw-github-fetch.md) | Anonymous SHA-pinned raw.githubusercontent.com fetch 404s on private repos; alternatives |
 | [GitHub Workflow and Review Gates](build/github-workflow-and-review-gates.md) | `pull_request_review_thread` is not a workflow trigger, PR author cannot self-approve, code-owner review of author-only files |
 | [PyInstaller Windows Installer](build/pyinstaller-windows-installer.md) | PyInstaller/Inno Setup behaviors: astropy hook vs pytest, `copy_metadata`, hiddenimports, GUI+console exes, Inno Setup missing from GitHub Windows runners, conflicting `git+` pins |
 | [Local Workflow Testing](build/local-workflow-testing.md) | How act works, runner image internals, security risks, runner-image differences from GitHub-hosted |
@@ -183,6 +184,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [OpenShell Helm Chart](kubernetes/openshell-helm-chart.md) | chart named `helm-chart` so `nameOverride` decides resource names; `fullnameOverride` renames resources but NOT selector labels (StatefulSet rename hazard); `lookup`-based credential KEK regenerates under `helm template`/Argo; agent-sandbox preflight `fail`; silently-ignored `service.annotations`; manylinux_2_39-only wheels; no CLI/gateway version negotiation |
 | [Tailscale Kubernetes Operator](kubernetes/tailscale-operator.md) | ClusterIP Service exposure, port=tailnet-port mapping, port 443 for portless URLs, L4 TCP passthrough (no TLS termination) |
 | [PodSecurity Restricted Pod](kubernetes/podsecurity-restricted-pod.md) | Admission-rejection wall-of-text format and why it surfaces only at admission |
+| [Restricted-Pod Child Sandboxing](kubernetes/restricted-pod-child-sandboxing.md) | Namespace sandboxes blocked by RuntimeDefault seccomp under `restricted`, Landlock allowed, node check for Landlock |
 | [OOMKilled Process Group](kubernetes/oomkilled-process-group.md) | OOMKilled kills all container processes, requeue crash loop, emptyDir survival |
 | [Resource Limits](kubernetes/resource-limits.md) | CFS bandwidth controller throttling mechanics; why CPU limits hurt |
 
