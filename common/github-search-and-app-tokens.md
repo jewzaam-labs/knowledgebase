@@ -6,6 +6,8 @@ Observed behavior of the GitHub REST search API and GitHub App installation toke
 
 - `GET /search/issues` with a query containing `(draft:false OR label:x)` returns 0 results unless the request adds `advanced_search=true`. The github.com UI search accepts the same query without it.
 - With `advanced_search=true`, repeated bare `repo:a repo:b` qualifiers are ANDed, so the query matches nothing. Without it (legacy search) they are ORed. Use one group: `(repo:a OR repo:b)`.
+- The `commenter:` qualifier can lag a fresh comment by a long time: on 2026-12-30, `repo:<o>/<r> is:pr commenter:<login>` still missed a PR 90 minutes after `<login>` commented on it, although the PR's `updated_at` already equalled the comment time and `involves:` and `review-requested:` matched. Do not rely on `commenter:` for prompt discovery.
+- A short sha prefix in a comment is no commit binding: a hostile author can grind a commit whose sha shares a 7- or 12-hex prefix. Require the full 40-hex sha.
 - A group of 63 `repo:` terms (query length 2707 characters) still worked.
 
 ## App installation rate limits
