@@ -203,6 +203,8 @@ OpenShell sandbox containers use labels for identification:
 
 Container names follow the pattern `openshell-default--<sandbox-name>-<sandbox-uuid>` but should not be hardcoded. Use label-based lookup via `podman ps -a --format json | jq` filtering on the `openshell.ai/sandbox-name` label.
 
+Gateway 0.1.13 rejects sandbox names longer than 19 characters: `Client specified an invalid argument: name exceeds maximum length (25 > 19)` (seen 2026-12-31 creating `dar-streamtest-1798745843`). The openshell-sandbox project avoids it by never deriving the name: it mints `sb-<12 random hex>` (15 characters) from `/dev/urandom` and keeps the user-facing name in its own manifest. Its code comment calls 19 "OpenShell's DNS label limit"; the allowed charset (presumably lowercase DNS-label characters) is unverified.
+
 ## Package Installation via apt
 
 `apt-get install` cannot succeed inside a sandbox: there is no `sudo`, `/usr` is `read_only` in the filesystem policy, and `/var` appears in neither the read-only nor read-write lists, so `/var/lib/apt`, `/var/cache`, and `/var/lib/dpkg/status` are all inaccessible.
