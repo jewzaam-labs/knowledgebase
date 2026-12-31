@@ -297,13 +297,39 @@ Observed on OpenShell 0.1.13 gateways with a 0.1.9 CLI, Kubernetes driver.
 
 - **The sandbox sees a placeholder, not the secret.** A provider credential
   declared with env var `CLAUDE_CODE_OAUTH_TOKEN` appeared inside the sandbox
-  as `openshell:resolve:env:` followed by more characters (66 in total); the
+  as `openshell[:]resolve[:]env[:]` (colons bracketed here, see below) followed
+  by more characters (66 in total); the
   proxy swaps the real value on egress to the endpoints in the provider
   profile. `claude -p` run directly through `sandbox exec` completed a request
   with it, and a scan of the sandbox environment and filesystem found no raw
   token. The same variable is not inherited by a `claude -p` that Claude Code
   starts from its Bash tool; see
   [Anthropic OAuth tokens](../claude-code/oauth-tokens.md).
+- **The placeholder prefix in any request text is refused with a 403, and the
+  session cannot recover.** The sandbox proxy scans request bodies, and any
+  text that starts with the placeholder prefix (the `openshell`, `resolve`, `env`
+  words joined by colons, then an env var name) is checked as a credential. A
+  prefix with no valid name after it, or a stale form of a real one, is
+  answered with `403 credential_placeholder_in_request_body` ("A credential
+  placeholder in the request body cannot be forwarded", reason `invalid_token`
+  or `known_unavailable`). This happens even where body rewriting is off, and
+  it covers prose: a doc, a diff, a tool result or a model reply that merely
+  mentions the prefix. A coding agent resends its whole conversation on every
+  request, so after one occurrence every later request of that session
+  fails the same way; a one-shot job fails at once and a long session is lost
+  until its history is trimmed or the session is restarted. Observed in a
+  review run over a PR whose documentation quoted the prefix (every review
+  agent got the 403), and upstream as
+  [ai-openshell/openshell#5832](https://github.com/ai-openshell/openshell/issues/5832),
+  with a fix proposed in
+  [#6516](https://github.com/ai-openshell/openshell/pull/6516) that was not
+  merged or in a release (v0.1.15) when this was written. Until then, write the
+  prefix with bracketed colons (`openshell[:]resolve[:]env[:]`, as in this
+  file) in anything a sandboxed agent will read, and keep tools that print the
+  environment (`env`, `printenv`) away from the model, because the real
+  placeholder is in the sandbox environment. Bracketing is only a convention
+  that keeps the text from matching the scan; a reader must unbracket it to use
+  the value.
 - **A snap-packaged CLI cannot upload from `/tmp`.** `openshell` installed as a
   snap (`readlink -f "$(which openshell)"` gives `/usr/bin/snap`) runs with its
   own private `/tmp`: `openshell sandbox upload <name> /tmp/x/dir /sandbox/source`
