@@ -334,3 +334,14 @@ Personal profile also strips Jira and Prometheus/Loki sections from the sandbox 
 
 - `openshell gateway add <url> --local --name <n>` first tries to import a bundle from `OPENSHELL_LOCAL_TLS_DIR` (default under `~/.local/state/openshell/tls`); otherwise it requires the client certificate already at `$XDG_CONFIG_HOME/openshell/gateways/<n>/mtls/{ca.crt,tls.crt,tls.key}`. Copy the certs there first and point `OPENSHELL_LOCAL_TLS_DIR` at a missing directory.
 - `openshell sandbox upload` shells out to `ssh`; an image without `openssh-client` fails with `upload SSH transport failed: No such file or directory`.
+
+## v0.1.13: Reaching an In-Cluster Service from a Sandbox
+
+These notes come from routing sandbox traffic to a Kubernetes Service, a Tailscale egress `ExternalName` that resolves to a pod IP. The docs cited are in the `v0.1.13` tag (`docs/how-it-works/`).
+
+- **No DNS search domains.** The sandbox's DNS answers only the exact host named in a policy rule, with a placeholder address ("The sandbox applies no DNS search domains, so request each hostname exactly as your rules name it", `policies/network-rules.mdx`). A short name such as `svc.ns.svc` fails with `Name or service not known`. Use the full `svc.ns.svc.cluster.local` in both the rule and the client URL.
+- **Proxy env is stripped.** Workload processes are mediated transparently: `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` and the other proxy variables are removed (`crates/openshell-sandbox/src/process.rs`). Python `urllib` and similar clients therefore resolve the name themselves, so the rule above applies to them too.
+- **Private addresses.** An endpoint with an exact hostname may reach the private addresses its name resolves to. `allowed_ips` narrows that further, for example to the pod CIDR (`10.42.0.0/16` on k3s). A provider endpoint and a policy endpoint on the same host and port must agree on `tls` and `allowed_ips`.
+- **Plain HTTP keeps credential injection.** Credential preparation also runs on plaintext forward-proxy requests (`providers/profiles.mdx`). A provider credential reaches the sandbox only as a placeholder env var, and the proxy writes the real value into the request. Only `tls: skip` endpoints get no credential rewrite.
+- **A profile id is immutable in practice.** `profile import` of an id that already exists leaves the stored definition unchanged, and a profile cannot be deleted while a provider uses it. To change an endpoint, import the profile under a new id and create a provider with a new name.
+- **`--provider` is repeatable** on `sandbox create`, so a second provider (for a second service key) can be attached alongside the first.
