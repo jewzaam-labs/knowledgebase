@@ -32,7 +32,7 @@ ls -l /sys/dev/block/<maj:min>/holders/             # holder on the LUN
 
 Blacklist the Longhorn WWID prefix in a conf.d drop-in, then reconfigure:
 
-```
+```ini
 # /etc/multipath/conf.d/50-longhorn-blacklist.conf
 blacklist {
     wwid "^360000000000000000e0000000"
