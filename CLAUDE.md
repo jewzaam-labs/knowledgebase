@@ -187,6 +187,7 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 - [observability/vector-kubernetes-logs-exclude-namespace.md](observability/vector-kubernetes-logs-exclude-namespace.md) — `extra_field_selector` to drop a namespace from `kubernetes_logs`
 - [observability/readiness-probes.md](observability/readiness-probes.md) — why mission-capability vs dependency split matters (ServiceMonitor scrape gaps)
 - [observability/loki-recording-rules.md](observability/loki-recording-rules.md) — LogQL recording rule gotchas: timestamp comparison, count_over_time grouping, ruler remote_write config format
+- [observability/prometheus-rule-joins.md](observability/prometheus-rule-joins.md) � PromQL `* on()` joins need `group_left` when the left side has several series (many-to-one error fails the rule group); `and`/`or`/`unless` do not; finding the failing group via `PrometheusRuleFailures`
 
 ## Python
 
