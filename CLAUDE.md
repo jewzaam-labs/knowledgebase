@@ -55,6 +55,7 @@ When adding a new knowledgebase doc:
 ## Build and CI/CD
 
 - [build/ghcr-publish.md](build/ghcr-publish.md) — why fine-grained PATs fail, classic PAT scoping, OCI label linkage mechanics, first-publish-private behavior, anonymous digest check 401 on a private first-push package
+- [build/pinned-raw-github-fetch.md](build/pinned-raw-github-fetch.md) — anonymous raw.githubusercontent.com SHA-pinned fetch returns 404 for private repos; token fetch or vendoring instead
 - [build/local-workflow-testing.md](build/local-workflow-testing.md) — how act works, runner image internals, security risks, runner-image differences from GitHub-hosted
 - [build/fabcheck.md](build/fabcheck.md) — fabcheck tool internals: language coverage, dist-name resolution modes, known gaps
 - [build/pyinstaller-windows-installer.md](build/pyinstaller-windows-installer.md) — PyInstaller/Inno Setup Windows installer behaviors: astropy hook failing with pytest installed, `copy_metadata` for importlib.metadata version reads, hiddenimports for run-time imports, one-Analysis GUI+console exes, Linux binutils need, Inno Setup absent from GitHub Windows runners, conflicting `git+` pins
@@ -180,6 +181,7 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 - [kubernetes/tailscale-operator.md](kubernetes/tailscale-operator.md) — Tailscale K8s operator: ClusterIP Service exposure, port=tailnet-port mapping, port 443 for portless URLs, L4 TCP passthrough (no TLS termination)
 - [kubernetes/oomkilled-process-group.md](kubernetes/oomkilled-process-group.md) — OOMKilled kills every process of the container (cgroup v2), requeue-on-start crash loop, emptyDir survival, other containers stay Ready
 - [kubernetes/podsecurity-restricted-pod.md](kubernetes/podsecurity-restricted-pod.md) — admission-rejection wall-of-text format and why it surfaces only at admission
+- [kubernetes/restricted-pod-child-sandboxing.md](kubernetes/restricted-pod-child-sandboxing.md) — under PSA `restricted` and containerd RuntimeDefault seccomp: `unshare`/`mount`/`clone` namespace flags blocked (no bubblewrap), uid change blocked, Landlock syscalls allowed; checking Landlock on a node
 - [kubernetes/resource-limits.md](kubernetes/resource-limits.md) — CFS bandwidth controller throttling mechanics; why CPU limits hurt
 
 ## Observability
